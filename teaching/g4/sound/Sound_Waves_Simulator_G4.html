@@ -7,14 +7,113 @@
 <style>
 :root{color-scheme:light;--ink:#172435;--muted:#596574;--line:#dce2e8;--blue:#328bc7;--orange:#e49a31;--surface:#f6f8fa;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:clamp(12px,3vw,42px)}
-main{width:min(1450px,100%);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(17px,3vw,42px);box-shadow:0 12px 44px #1b30400a}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:clamp(18px,3vw,36px)}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:700;color:#52738f;margin-bottom:10px}h1{font-size:clamp(25px,3.2vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px}.subtitle{font-size:clamp(17px,2vw,26px);color:var(--muted);margin:0}
-.stage{background:var(--surface);border-radius:16px;padding:clamp(10px,1.6vw,24px);overflow:hidden}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:inherit;fill:#344459}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 16px}.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{font:inherit;font-size:clamp(13px,1.3vw,18px);font-weight:600;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#f0f5fa;border-color:#a6bdce}button:focus-visible{outline:3px solid #2689c6;outline-offset:3px}button[aria-pressed=true]{background:#e8f1f9;color:#17577f;border-color:#c4dceb}.primary{background:#193c55;color:white;border-color:#193c55;min-width:130px}.primary:hover{background:#295672;color:white}.speed{display:flex;gap:3px;background:#f2f4f6;padding:4px;border-radius:999px;align-items:center}.speed button{border-color:transparent;background:transparent;padding:8px 13px;min-height:38px}.speed button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #122e4418;color:#17577f}.label{font-size:13px;color:var(--muted);font-weight:600}.note{display:flex;gap:12px;align-items:flex-start;padding-top:16px;border-top:1px solid var(--line);line-height:1.55;font-size:clamp(15px,1.55vw,21px)}.dot{width:13px;height:13px;background:var(--orange);border-radius:50%;flex:none;margin-top:.45em}.note p{margin:0}.note .cn{color:var(--muted);margin-top:5px}.disclaimer{font-size:clamp(11px,1.1vw,14px);color:#707e8a;margin:12px 0 0;line-height:1.5}.full{white-space:nowrap}.full svg{width:18px;height:18px}.small{font-size:13px}.full-fallback{position:fixed;inset:0;z-index:10;width:100%;max-width:none;overflow:auto;border-radius:0;display:flex;flex-direction:column;justify-content:center}.full-fallback .stage{flex-shrink:0}main:fullscreen{width:100%;max-width:none;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;overflow:auto;padding:clamp(18px,4vw,60px)}main:fullscreen .stage{flex-shrink:0;max-height:56vh}main:fullscreen .stage svg{max-height:51vh} @media(max-width:650px){header{flex-wrap:wrap}.controls{padding:14px 0}.group{gap:6px}.stage{padding:5px}.full{padding:8px 13px}.label{display:none}.speed button{padding:7px 9px}button{padding:8px 12px}.note{font-size:15px} .primary{min-width:100px}}
+.stage{background:var(--surface);border-radius:16px;padding:clamp(10px,1.6vw,24px);overflow:hidden}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:inherit;fill:#344459}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 16px}.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{font:inherit;font-size:clamp(13px,1.3vw,18px);font-weight:600;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#f0f5fa;border-color:#a6bdce}button:focus-visible{outline:3px solid #2689c6;outline-offset:3px}button[aria-pressed=true]{background:#e8f1f9;color:#17577f;border-color:#c4dceb}.primary{background:#193c55;color:white;border-color:#193c55;min-width:130px}.primary:hover{background:#295672;color:white}.speed{display:flex;gap:3px;background:#f2f4f6;padding:4px;border-radius:999px;align-items:center}.speed button{border-color:transparent;background:transparent;padding:8px 13px;min-height:38px}.speed button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #122e4418;color:#17577f}.label{font-size:13px;color:var(--muted);font-weight:600}.note{display:flex;gap:12px;align-items:flex-start;padding-top:16px;border-top:1px solid var(--line);line-height:1.55;font-size:clamp(15px,1.55vw,21px)}.dot{width:13px;height:13px;background:var(--orange);border-radius:50%;flex:none;margin-top:.45em}.note p{margin:0}.note .cn{color:var(--muted);margin-top:5px}.disclaimer{font-size:clamp(11px,1.1vw,14px);color:#707e8a;margin:12px 0 0;line-height:1.5}.full{white-space:nowrap}.full svg{width:18px;height:18px}.small{font-size:13px} @media(max-width:650px){header{flex-wrap:wrap}.controls{padding:14px 0}.group{gap:6px}.stage{padding:5px}.full{padding:8px 13px}.label{display:none}.speed button{padding:7px 9px}button{padding:8px 12px}.note{font-size:15px} .primary{min-width:100px}}
+
+main { width: min(1450px, 100%); display: grid; gap: clamp(14px, 2.2vw, 28px); }
+.simulation {
+  min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
+  padding: clamp(17px, 3vw, 42px); box-shadow: 0 12px 44px #1b30400a;
+}
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.section-jump {
+  display: inline-flex; align-items: center; min-height: 44px; color: #17577f;
+  font-size: clamp(13px, 1.25vw, 16px); font-weight: 650; text-underline-offset: .18em;
+}
+:is(.section-jump, .vibration-explorer summary, .vibration-explorer a):focus-visible {
+  outline: 3px solid #2689c6; outline-offset: 3px;
+}
+.simulation:fullscreen,
+.simulation.full-fallback {
+  width: 100%; max-width: none; border: 0; border-radius: 0; overflow: auto;
+  padding: clamp(18px, 4vw, 60px);
+}
+.simulation.full-fallback { position: fixed; inset: 0; z-index: 10; }
+.air-simulation:is(:fullscreen, .full-fallback) {
+  display: flex; flex-direction: column; justify-content: safe center;
+}
+.air-simulation:is(:fullscreen, .full-fallback) .stage { flex-shrink: 0; max-height: 56vh; }
+.air-simulation:is(:fullscreen, .full-fallback) .stage svg { max-height: 51vh; }
+.air-simulation:is(:fullscreen, .full-fallback) .section-jump { display: none; }
+@media (max-width: 650px) {
+  .header-actions { justify-content: flex-start; }
+}
+
+.vibration-explorer { scroll-margin-top: 12px; }
+.vibration-explorer header { margin-bottom: 0; }
+.vibration-explorer :is(h2, h3, p, figure) { margin: 0; }
+.vibration-explorer h2 { font-size: clamp(23px, 2.85vw, 42px); line-height: 1.12; letter-spacing: -.025em; }
+.vibration-explorer .subtitle { margin-top: 7px; }
+.vibration-explorer button:disabled { opacity: .47; cursor: default; }
+.vibration-explorer .toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: clamp(15px, 2vw, 25px) 0 13px;
+}
+.vibration-explorer .track-grid { display: grid; grid-template-columns: clamp(86px, 16vw, 204px) minmax(0, 1fr); gap: 8px 12px; }
+.vibration-explorer .axis {
+  grid-column: 2; display: grid; grid-template-columns: auto 1fr auto;
+  align-items: end; gap: 8px; text-align: center; color: var(--muted);
+  font-size: clamp(11px, 1.25vw, 15px); font-weight: 650; line-height: 1.3;
+}
+.vibration-explorer .axis span span { display: block; }
+.vibration-explorer .axis .source { text-align: left; }
+.vibration-explorer .axis .finish { text-align: right; }
+.vibration-explorer .axis .distance { position: relative; padding-bottom: 8px; margin-bottom: 7px; border-bottom: 1px solid #9aafc0; }
+.vibration-explorer .axis .distance::after {
+  content: ""; position: absolute; right: 0; bottom: -3px; width: 5px; height: 5px;
+  transform: rotate(45deg); border: solid #9aafc0; border-width: 1px 1px 0 0;
+}
+.vibration-explorer .medium { align-self: center; min-width: 0; padding: 4px 0 4px 10px; border-left: 4px solid var(--accent); }
+.vibration-explorer .medium h3 { font-size: clamp(15px, 2.05vw, 26px); line-height: 1.19; }
+.vibration-explorer .medium h3 span { font-size: .78em; font-weight: 650; }
+.vibration-explorer .material { color: var(--muted); font-size: clamp(12px, 1.3vw, 16px); margin-top: 3px; }
+.vibration-explorer .lane { height: clamp(86px, 8vw, 110px); min-width: 0; position: relative; border: 1px solid var(--edge); border-radius: 12px; background: var(--field); }
+.vibration-explorer .solid { --accent: #225ba5; --field: #eaf3ff; --edge: #c9dcf5; }
+.vibration-explorer .liquid { --accent: #057369; --field: #e7f6f2; --edge: #bde0d7; }
+.vibration-explorer .gas { --accent: #7245ad; --field: #f3edfc; --edge: #dfd0f1; }
+.vibration-explorer canvas { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.vibration-explorer .arrival {
+  position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
+  display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%;
+  background: var(--accent); color: white; font-size: 12px; font-weight: 800;
+}
+.vibration-explorer .arrival[hidden] { display: none; }
+.vibration-explorer figcaption { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 7px; padding: 13px 0; color: var(--muted); font-size: clamp(12px, 1.25vw, 15px); }
+.vibration-explorer .key { display: inline-flex; gap: 7px; align-items: center; }
+.vibration-explorer .particle-key { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); border: 1px solid #9b5109; flex: none; }
+.vibration-explorer .band { width: 19px; height: 12px; background: linear-gradient(90deg, #e5f0fc, #7ea9dc); border-right: 2px solid #225ba5; flex: none; }
+.vibration-explorer .vibration-note { border-top: 1px solid var(--line); padding: 11px 0; font-size: clamp(14px, 1.45vw, 18px); line-height: 1.45; }
+.vibration-explorer .vibration-note span { display: block; margin-top: 3px; color: var(--muted); }
+.vibration-explorer details { border-top: 1px solid var(--line); font-size: 14px; }
+.vibration-explorer summary { padding: 10px 0; width: fit-content; color: #193c55; font-weight: 680; cursor: pointer; }
+.vibration-explorer .evidence { padding: 0 0 12px; line-height: 1.5; }
+.vibration-explorer .evidence p { margin-top: 7px; }
+.vibration-explorer .speed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 2px 0 8px; }
+.vibration-explorer .speed-grid div { border-top: 3px solid var(--accent); padding: 6px 5px 2px; }
+.vibration-explorer .speed-grid b { display: block; color: var(--accent); font-size: clamp(14px, 2vw, 24px); font-variant-numeric: tabular-nums; }
+.vibration-explorer a { color: #125b87; }
+.vibration-explorer .model-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+.vibration-explorer .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 651px) and (max-height: 820px) {
+  .vibration-explorer:is(:fullscreen, .full-fallback) { padding-block: 21px; }
+  .vibration-explorer .toolbar { margin-top: 16px; }
+  .vibration-explorer .lane { height: clamp(78px, 11.7vh, 96px); }
+}
+@media (max-width: 650px) {
+  .vibration-explorer header { gap: 8px; }
+  .vibration-explorer .medium { padding-left: 6px; }
+  .vibration-explorer .medium h3 span { display: block; }
+  .vibration-explorer .lane { border-radius: 9px; }
+  .vibration-explorer .track-grid { gap: 7px; grid-template-columns: 65px minmax(0, 1fr); }
+  .vibration-explorer .axis { gap: 5px; }
+  .vibration-explorer .arrival { width: 22px; height: 22px; right: 3px; font-size: 10px; }
+}
 </style>
 </head>
 <body>
 <main id="app">
-<header><div><div class="eyebrow">G4 SCIENCE &nbsp;·&nbsp; SOUND ENERGY</div><h1>How Do Sound Waves Travel?</h1><p class="subtitle" lang="zh-CN">声音是如何以波的形式传播的？</p></div><button class="full" id="full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="fullText">Full screen 全屏</span></button></header>
+<section class="simulation air-simulation" id="air-simulation" aria-labelledby="air-title">
+<header><div><div class="eyebrow">G4 SCIENCE &nbsp;·&nbsp; SOUND ENERGY</div><h1 id="air-title">How Do Sound Waves Travel?</h1><p class="subtitle" lang="zh-CN">声音是如何以波的形式传播的？</p></div><div class="header-actions"><button class="full" id="full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="fullText">Full screen 全屏</span></button><a class="section-jump" href="#vibration-explorer">Compare materials 比较介质 ↓</a></div></header>
 <div class="stage">
 <svg id="diagram" viewBox="0 0 1200 390" role="img" aria-labelledby="diagramTitle diagramDesc">
 <title id="diagramTitle">Animated sound wave in air 声波在空气中的传播</title><desc id="diagramDesc">A vibrating speaker produces travelling compressions and rarefactions. The orange air particle oscillates around its original position. 声源振动，空气粒子在原位置附近来回振动，疏密变化向右传播。</desc>
@@ -31,8 +130,119 @@ header{display:flex;align-items:flex-start;justify-content:space-between;gap:16p
 <div class="controls"><div class="group"><button class="primary" id="play" type="button" aria-pressed="true">Ⅱ Pause 暂停</button><button id="reset" type="button">↺ Reset 重置</button><button id="showRegions" type="button" aria-pressed="false">Show regions 显示疏密</button></div><div class="group"><span class="label">Animation speed 动画速度</span><div class="speed" role="group" aria-label="Animation speed 动画速度"><button type="button" data-speed="0.4" aria-pressed="false">Slow 慢速</button><button type="button" data-speed="1" aria-pressed="true">Normal 正常</button><button type="button" data-speed="1.8" aria-pressed="false">Fast 快速</button></div></div></div>
 <div class="note"><span class="dot" aria-hidden="true"></span><div><p><strong>Watch the orange particle.</strong> Air particles vibrate back and forth around their original positions, while the sound wave carries energy forward.</p><p class="cn" lang="zh-CN"><strong>注意观察橙色粒子：</strong>空气粒子在原来的位置附近来回振动，而声波将能量向前传递。</p></div></div>
 <p class="disclaimer">Simplified model, not to scale. The speed control changes the animation playback speed, not the physical speed of sound. 本模型为简化示意，非真实比例；速度按钮仅改变动画播放速度，并不改变真实声速。</p>
+</section>
+
+<section class="simulation vibration-explorer" id="vibration-explorer" aria-labelledby="vibration-title" tabindex="-1">
+  <header>
+    <div>
+      <h2 id="vibration-title">How do particles pass on vibrations?</h2>
+      <p class="subtitle" lang="zh-CN">粒子如何传递振动？概念示意图</p>
+    </div>
+    <button class="full" id="vibration-full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="vibration-full-text">Full screen 全屏</span></button>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="Animation controls 动画控制">
+    <button class="primary" id="vibration-play" type="button">▶ Send a pulse 发出振动</button>
+    <button id="vibration-step" type="button">Step 单步</button>
+    <button id="vibration-slow" type="button" aria-pressed="false">Slow motion 慢放</button>
+    <button id="vibration-reset" type="button" disabled>Reset 重置</button>
+  </div>
+
+  <figure aria-label="The same pulse travels through steel, water and air. 比较振动在钢、水和空气中的传播。">
+    <div class="track-grid">
+      <div class="axis">
+        <span class="source">Sound source<span lang="zh-CN">声源</span></span>
+        <span class="distance">Same distance<span lang="zh-CN">相同距离</span></span>
+        <span class="finish">Finish<span lang="zh-CN">终点</span></span>
+      </div>
+      <div class="medium solid"><h3>Solid <span lang="zh-CN">固体</span></h3><p class="material">Steel <span lang="zh-CN">钢</span></p></div>
+      <div class="lane solid">
+        <canvas id="vibration-solid" role="img" aria-label="Steel particles are tightly packed in rows. 钢中的粒子紧密而整齐地排列。"></canvas>
+        <span class="arrival" hidden aria-label="First to arrive 最先到达">1st</span>
+      </div>
+      <div class="medium liquid"><h3>Liquid <span lang="zh-CN">液体</span></h3><p class="material">Water <span lang="zh-CN">水</span></p></div>
+      <div class="lane liquid">
+        <canvas id="vibration-liquid" role="img" aria-label="Water particles are close together and irregularly arranged. 水中的粒子彼此靠近，排列不规则。"></canvas>
+        <span class="arrival" hidden aria-label="Second to arrive 第二个到达">2nd</span>
+      </div>
+      <div class="medium gas"><h3>Gas <span lang="zh-CN">气体</span></h3><p class="material">Air <span lang="zh-CN">空气</span></p></div>
+      <div class="lane gas">
+        <canvas id="vibration-gas" role="img" aria-label="Air particles are spread apart. 空气中的粒子相隔较远。"></canvas>
+        <span class="arrival" hidden aria-label="Third to arrive 第三个到达">3rd</span>
+      </div>
+    </div>
+    <figcaption>
+      <span class="key"><span class="particle-key" aria-hidden="true"></span>Tracked particle <span lang="zh-CN">追踪粒子</span></span>
+      <span class="key"><span class="band" aria-hidden="true"></span>Travelling vibration <span lang="zh-CN">正在传播的振动</span></span>
+    </figcaption>
+  </figure>
+
+  <p class="vibration-note">
+    <strong>Watch the orange dots.</strong> Particles move back and forth as they pass the vibration to their neighbours.
+    <span lang="zh-CN"><strong>观察橙色粒子。</strong>粒子在原位置附近来回运动，把振动传给周围的粒子。</span>
+  </p>
+
+  <details>
+    <summary>Reveal measured sound speeds <span lang="zh-CN">查看真实声速</span></summary>
+    <div class="evidence">
+      <div class="speed-grid">
+        <div class="solid">Steel 钢<b>≈ 5,960 m/s</b></div>
+        <div class="liquid">Fresh water 淡水<b>≈ 1,480 m/s</b></div>
+        <div class="gas">Air 空气<b>≈ 343 m/s</b></div>
+      </div>
+      <p>In these materials, sound travels fastest through steel, then water, then air.<br><span lang="zh-CN">在这三种材料中，声音在钢中传播最快，其次是水，再其次是空气。</span></p>
+      <p>Sound speed depends on how strongly a material resists compression and on its density.<br><span lang="zh-CN">声速取决于材料有多难被压缩，也取决于它的密度。</span></p>
+      <p>Air and water at 20 °C. Steel value for a longitudinal wave. <span lang="zh-CN">空气和水为 20 °C，钢采用纵波声速。</span> <a href="https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound" target="_blank" rel="noopener">OpenStax</a></p>
+    </div>
+  </details>
+  <p class="model-note">Concept model. Particle motion is magnified and the animation times are illustrative.<br><span lang="zh-CN">概念示意图。粒子的位移已放大，动画中的传播用时为示意。</span></p>
+  <div id="vibration-status" class="sr-only" aria-live="polite"></div>
+</section>
 </main>
 <script>
+(() => {
+'use strict';
+
+function fullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement;
+}
+
+function setupFullscreen(section, button, label) {
+  const fallback = 'full-fallback';
+  function updateLabel() {
+    const active = fullscreenElement() === section || section.classList.contains(fallback);
+    label.textContent = active ? 'Exit full screen 退出全屏' : 'Full screen 全屏';
+  }
+
+  button.addEventListener('click', async () => {
+    if (fullscreenElement() === section) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      await exit.call(document);
+    } else if (section.classList.contains(fallback)) {
+      section.classList.remove(fallback);
+    } else {
+      const request = section.requestFullscreen || section.webkitRequestFullscreen;
+      try {
+        if (request) await request.call(section);
+        else section.classList.add(fallback);
+      } catch {
+        section.classList.add(fallback);
+      }
+    }
+    updateLabel();
+  });
+
+  document.addEventListener('fullscreenchange', updateLabel);
+  document.addEventListener('webkitfullscreenchange', updateLabel);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && section.classList.contains(fallback)) {
+      section.classList.remove(fallback);
+      updateLabel();
+    }
+  });
+}
+
+// Air wave animation
 (()=>{'use strict';
 const ns='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
 const start=120, end=1160, dx=20, rows=5, count=Math.floor((end-start)/dx)+1, mid=Math.floor(count/2), trackX=start+mid*dx, waveLength=170, amplitude=8.8, k=2*Math.PI/waveLength, frequency=.78, centerY=181;
@@ -50,9 +260,241 @@ $('play').addEventListener('click',()=>{playing=!playing;updatePlay();});
 $('reset').addEventListener('click',()=>{time=0;speed=1;playing=true;updatePlay();document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===speed)));render();});
 document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>{speed=Number(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));}));
 $('showRegions').addEventListener('click',()=>{show=!show;$('showRegions').setAttribute('aria-pressed',String(show));$('showRegions').textContent=show?'Hide regions 隐藏疏密':'Show regions 显示疏密';regions.style.display=show?'':'none';render();});
-const app=$('app');function fullLabel(){const active=!!(document.fullscreenElement||document.webkitFullscreenElement||app.classList.contains('full-fallback'));$('fullText').textContent=active?'Exit full screen 退出全屏':'Full screen 全屏';}
-$('full').addEventListener('click',async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit.call(document);}else if(app.classList.contains('full-fallback')){app.classList.remove('full-fallback');}else{const req=app.requestFullscreen||app.webkitRequestFullscreen;if(req)await req.call(app);else app.classList.add('full-fallback');}}catch(e){app.classList.toggle('full-fallback');}fullLabel();});document.addEventListener('fullscreenchange',fullLabel);document.addEventListener('webkitfullscreenchange',fullLabel);
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();playing=!playing;updatePlay();}if(e.key==='Escape'&&app.classList.contains('full-fallback')){app.classList.remove('full-fallback');fullLabel();}});document.addEventListener('visibilitychange',()=>{last=null;});render();requestAnimationFrame(loop);
+const airSimulation = $('air-simulation');
+setupFullscreen(airSimulation, $('full'), $('fullText'));
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.target !== document.body) return;
+  const activeSection = fullscreenElement() || document.querySelector('.full-fallback');
+  if (activeSection ? activeSection !== airSimulation : airSimulation.getBoundingClientRect().bottom <= innerHeight / 2) return;
+  event.preventDefault();
+  playing = !playing;
+  updatePlay();
+});
+document.addEventListener('visibilitychange',()=>{last=null;});render();requestAnimationFrame(loop);
+})();
+
+// Vibration comparison across materials
+(() => {
+  const app = document.getElementById('vibration-explorer');
+  const play = document.getElementById('vibration-play');
+  const step = document.getElementById('vibration-step');
+  const slow = document.getElementById('vibration-slow');
+  const reset = document.getElementById('vibration-reset');
+  const full = document.getElementById('vibration-full');
+  const fullText = document.getElementById('vibration-full-text');
+  const status = document.getElementById('vibration-status');
+  const pulseDuration = 1.85;
+  const stepSize = 0.34;
+  const materials = [
+    { id: 'solid', arrivalTime: 2.8, spacing: 23, maxColumns: 41, rows: 3, rgb: '34, 91, 165', announcement: 'The vibration in steel arrives first. 钢中的振动最先到达。' },
+    { id: 'liquid', arrivalTime: 4.55, spacing: 25, maxColumns: 37, rows: 3, rgb: '5, 115, 105', announcement: 'The vibration in water arrives second. 水中的振动第二个到达。' },
+    { id: 'gas', arrivalTime: 7.05, spacing: 64, maxColumns: 15, rows: 2, rgb: '114, 69, 173', announcement: 'The vibration in air arrives third. 空气中的振动第三个到达。' }
+  ];
+  const lanes = materials.map(material => {
+    const canvas = document.getElementById(`vibration-${material.id}`);
+    return {
+      ...material, canvas, context: canvas.getContext('2d'),
+      arrival: canvas.parentElement.querySelector('.arrival'),
+      width: 0, height: 0, particles: []
+    };
+  });
+  const endTime = lanes.at(-1).arrivalTime + pulseDuration;
+  let time = 0;
+  let playing = false;
+  let slowMotion = false;
+  let frame = 0;
+  let lastTick = null;
+
+  function color(lane, alpha) {
+    return `rgba(${lane.rgb}, ${alpha})`;
+  }
+
+  function resize(lane) {
+    const { canvas, context } = lane;
+    const { width, height } = canvas.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    lane.width = width;
+    lane.height = height;
+    lane.start = width < 360 ? 15 : 21;
+    lane.finish = width - (width < 360 ? 31 : 38);
+    lane.length = Math.max(1, lane.finish - lane.start);
+    const requestedColumns = Math.round(lane.length / lane.spacing);
+    const columns = Math.min(lane.maxColumns, Math.max(5, requestedColumns | 1));
+    const pitch = lane.length * 0.92 / (columns - 1);
+    lane.radius = Math.min(5.2, pitch * 0.22);
+    lane.amplitude = Math.min(21, lane.length * pulseDuration / (4 * Math.PI * lane.arrivalTime));
+    lane.particles = [];
+    for (let row = 0; row < lane.rows; row += 1) {
+      for (let column = 0; column < columns; column += 1) {
+        const tracked = row === Math.floor(lane.rows / 2) && column === Math.floor(columns / 2);
+        const irregularity = lane.id === 'solid' || tracked ? 0 : Math.sin(column * 2.31 + row * 1.9);
+        const spread = lane.id === 'gas' ? 0.28 : 0.17;
+        lane.particles.push({
+          x: tracked ? lane.length / 2 : lane.length * 0.04 + pitch * column + pitch * 0.1 * irregularity,
+          y: height / 2 + (row - (lane.rows - 1) / 2) * height * spread + irregularity * 4,
+          tracked
+        });
+      }
+    }
+    lane.columns = columns;
+    draw(lane);
+  }
+
+  // A point responds to the same short pulse after the travel time to that point.
+  function pulse(age) {
+    if (age <= 0 || age >= pulseDuration) return 0;
+    const phase = Math.PI * age / pulseDuration;
+    return Math.sin(2 * phase) * Math.sin(phase) ** 2;
+  }
+
+  function circle(context, x, y, radius, fill) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+    context.fillStyle = fill;
+    context.fill();
+  }
+
+  function draw(lane) {
+    const { context, width, height, start, finish, length } = lane;
+    const front = start + time / lane.arrivalTime * length;
+    const tail = front - pulseDuration / lane.arrivalTime * length;
+    context.clearRect(0, 0, width, height);
+    context.save();
+    context.beginPath();
+    context.rect(start, 0, length, height);
+    context.clip();
+
+    if (time > 0 && tail < finish) {
+      const band = context.createLinearGradient(tail, 0, front, 0);
+      band.addColorStop(0, color(lane, 0));
+      band.addColorStop(0.7, color(lane, 0.16));
+      band.addColorStop(1, color(lane, 0.32));
+      context.fillStyle = band;
+      context.fillRect(tail, 0, front - tail, height);
+      context.fillStyle = color(lane, 0.92);
+      context.fillRect(front - 2, 0, 2, height);
+    }
+
+    const xFor = point => start + point.x + lane.amplitude * pulse(time - point.x / length * lane.arrivalTime);
+    const tracked = lane.particles.find(point => point.tracked);
+    const anchor = start + tracked.x;
+    context.strokeStyle = '#b06b1d';
+    context.setLineDash([3, 4]);
+    context.beginPath();
+    context.moveTo(anchor, 6);
+    context.lineTo(anchor, height - 6);
+    context.stroke();
+    context.setLineDash([]);
+
+    if (lane.id === 'solid') {
+      context.strokeStyle = color(lane, 0.24);
+      context.beginPath();
+      lane.particles.forEach((point, index) => {
+        if (index % lane.columns === 0) context.moveTo(xFor(point), point.y);
+        else context.lineTo(xFor(point), point.y);
+      });
+      context.stroke();
+    }
+    for (const point of lane.particles) {
+      if (!point.tracked) circle(context, xFor(point), point.y, lane.radius, color(lane, 0.83));
+    }
+    const x = xFor(tracked);
+    const trackedRadius = lane.radius + 2.7;
+    circle(context, x, tracked.y, trackedRadius + 2, '#fff');
+    circle(context, x, tracked.y, trackedRadius, '#9b5109');
+    circle(context, x, tracked.y, trackedRadius - 1.3, '#ed9e2d');
+    context.restore();
+
+    const piston = start - 6 + 7 * pulse(time);
+    context.fillStyle = color(lane, 0.88);
+    context.fillRect(piston, height * 0.21, 3, height * 0.58);
+    context.fillStyle = color(lane, time >= lane.arrivalTime ? 0.95 : 0.38);
+    context.fillRect(finish, height * 0.13, time >= lane.arrivalTime ? 2 : 1, height * 0.74);
+  }
+
+  function render() {
+    const arrivals = [];
+    for (const lane of lanes) {
+      const arrived = time >= lane.arrivalTime;
+      if (lane.arrival.hidden && arrived) arrivals.push(lane.announcement);
+      lane.arrival.hidden = !arrived;
+      if (lane.width) draw(lane);
+    }
+    if (arrivals.length) status.textContent = arrivals.join(' ');
+  }
+
+  function updateControls() {
+    if (playing) play.textContent = 'Ⅱ Pause 暂停';
+    else if (time === 0) play.textContent = '▶ Send a pulse 发出振动';
+    else if (time >= endTime) play.textContent = '↻ Replay 重播';
+    else play.textContent = '▶ Resume 继续';
+    step.disabled = time >= endTime;
+    reset.disabled = time === 0 && !playing;
+  }
+
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(frame);
+    lastTick = null;
+  }
+
+  function tick(now) {
+    const elapsed = lastTick === null ? 0 : Math.min((now - lastTick) / 1000, 0.05);
+    lastTick = now;
+    time = Math.min(endTime, time + elapsed * (slowMotion ? 0.45 : 1));
+    render();
+    if (time === endTime) {
+      stop();
+      updateControls();
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  play.addEventListener('click', () => {
+    if (playing) stop();
+    else {
+      if (time === endTime) {
+        time = 0;
+        status.textContent = '';
+        render();
+      }
+      playing = true;
+      frame = requestAnimationFrame(tick);
+    }
+    updateControls();
+  });
+
+  step.addEventListener('click', () => {
+    stop();
+    time = Math.min(endTime, time + stepSize);
+    render();
+    updateControls();
+  });
+
+  slow.addEventListener('click', () => {
+    slowMotion = !slowMotion;
+    slow.setAttribute('aria-pressed', String(slowMotion));
+  });
+
+  reset.addEventListener('click', () => {
+    stop();
+    time = 0;
+    status.textContent = '';
+    render();
+    updateControls();
+  });
+
+  setupFullscreen(app, full, fullText);
+  document.addEventListener('visibilitychange', () => { lastTick = null; });
+
+  const observer = new ResizeObserver(() => lanes.forEach(resize));
+  for (const lane of lanes) observer.observe(lane.canvas);
+  lanes.forEach(resize);
+})();
 })();
 </script>
 </body></html>

@@ -1,217 +1,1064 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="bi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How Do Sound Waves Travel? | G4 Science</title>
+<title>How Do Sound Waves Travel? | G4 Science (v2)</title>
 <style>
-:root{color-scheme:light;--ink:#172435;--muted:#596574;--line:#dce2e8;--blue:#328bc7;--orange:#e49a31;--surface:#f6f8fa;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:clamp(12px,3vw,42px)}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:clamp(18px,3vw,36px)}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:700;color:#52738f;margin-bottom:10px}h1{font-size:clamp(25px,3.2vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px}.subtitle{font-size:clamp(17px,2vw,26px);color:var(--muted);margin:0}
-.stage{background:var(--surface);border-radius:16px;padding:clamp(10px,1.6vw,24px);overflow:hidden}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:inherit;fill:#344459}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 16px}.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{font:inherit;font-size:clamp(13px,1.3vw,18px);font-weight:600;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#f0f5fa;border-color:#a6bdce}button:focus-visible{outline:3px solid #2689c6;outline-offset:3px}button[aria-pressed=true]{background:#e8f1f9;color:#17577f;border-color:#c4dceb}.primary{background:#193c55;color:white;border-color:#193c55;min-width:130px}.primary:hover{background:#295672;color:white}.speed{display:flex;gap:3px;background:#f2f4f6;padding:4px;border-radius:999px;align-items:center}.speed button{border-color:transparent;background:transparent;padding:8px 13px;min-height:38px}.speed button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #122e4418;color:#17577f}.label{font-size:13px;color:var(--muted);font-weight:600}.note{display:flex;gap:12px;align-items:flex-start;padding-top:16px;border-top:1px solid var(--line);line-height:1.55;font-size:clamp(15px,1.55vw,21px)}.dot{width:13px;height:13px;background:var(--orange);border-radius:50%;flex:none;margin-top:.45em}.note p{margin:0}.note .cn{color:var(--muted);margin-top:5px}.disclaimer{font-size:clamp(11px,1.1vw,14px);color:#707e8a;margin:12px 0 0;line-height:1.5}.full{white-space:nowrap}.full svg{width:18px;height:18px}.small{font-size:13px} @media(max-width:650px){header{flex-wrap:wrap}.controls{padding:14px 0}.group{gap:6px}.stage{padding:5px}.full{padding:8px 13px}.label{display:none}.speed button{padding:7px 9px}button{padding:8px 12px}.note{font-size:15px} .primary{min-width:100px}}
+:root {
+  color-scheme: light;
+  --ink: #172435;
+  --muted: #596574;
+  --line: #dce2e8;
+  --blue: #328bc7;
+  --orange: #e49a31;
+  --surface: #f6f8fa;
+  --paper: #ffffff;
+  --primary: #193c55;
+  --primary-hover: #295672;
+  --active-bg: #e8f1f9;
+  --active-ink: #17577f;
+  --active-line: #b9d6ea;
+}
 
-main { width: min(1450px, 100%); display: grid; gap: clamp(14px, 2.2vw, 28px); }
+* { box-sizing: border-box; }
+
+html[data-lang="en"] .zh { display: none !important; }
+html[data-lang="zh"] .en { display: none !important; }
+html[data-lang="bi"] .zh-only,
+html[data-lang="en"] .zh-only { display: none !important; }
+html[data-lang="en"] .bi-zh,
+html[data-lang="zh"] .bi-zh { display: none !important; }
+html[data-lang="bi"] .bi-space::before { content: " "; }
+html[data-lang="en"] .bi-space::before,
+html[data-lang="zh"] .bi-space::before { content: ""; }
+
+body {
+  margin: 0;
+  background: #f2f4f6;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: clamp(12px, 2.8vw, 38px);
+}
+
+main {
+  width: min(1450px, 100%);
+  display: grid;
+  gap: clamp(14px, 2.2vw, 28px);
+}
+
 .simulation {
-  min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
-  padding: clamp(17px, 3vw, 42px); box-shadow: 0 12px 44px #1b30400a;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 2.8vw, 38px);
+  box-shadow: 0 12px 44px #1b30400a;
 }
-.header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2.2vw, 24px);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .15em;
+  font-weight: 700;
+  color: #52738f;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(24px, 3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  font-size: clamp(16px, 1.85vw, 24px);
+  color: var(--muted);
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 10px;
+}
+
 .section-jump {
-  display: inline-flex; align-items: center; min-height: 44px; color: #17577f;
-  font-size: clamp(13px, 1.25vw, 16px); font-weight: 650; text-underline-offset: .18em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 4px;
+  color: #17577f;
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 650;
+  text-underline-offset: .18em;
 }
+
+button {
+  font: inherit;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 8px 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #f0f5fa;
+  border-color: #a6bdce;
+}
+
+button:disabled {
+  opacity: .46;
+  cursor: default;
+}
+
+button:focus-visible,
+input[type="range"]:focus-visible,
 :is(.section-jump, .vibration-explorer summary, .vibration-explorer a):focus-visible {
-  outline: 3px solid #2689c6; outline-offset: 3px;
+  outline: 3px solid #2689c6;
+  outline-offset: 3px;
 }
+
+button[aria-pressed="true"] {
+  background: var(--active-bg);
+  color: var(--active-ink);
+  border-color: var(--active-line);
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  min-width: 132px;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: white;
+}
+
+.primary[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  background: #eef2f5;
+  padding: 3px;
+  border-radius: 999px;
+  align-items: center;
+}
+
+.segmented button {
+  border-color: transparent;
+  background: transparent;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: clamp(12px, 1.1vw, 14.5px);
+}
+
+.segmented button:hover:not(:disabled) {
+  background: #ffffff88;
+  border-color: transparent;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #122e4418;
+  color: var(--active-ink);
+  border-color: transparent;
+}
+
+.lang-switch button {
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.full {
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 7px 14px;
+  font-size: clamp(12.5px, 1.15vw, 15px);
+}
+
+.full svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+/* Section 1: Air Wave */
+.stage {
+  background: var(--surface);
+  border: 1px solid #e6ecf1;
+  border-radius: 16px;
+  padding: clamp(8px, 1.4vw, 20px);
+  overflow: hidden;
+  position: relative;
+}
+
+.stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage svg text {
+  font-family: inherit;
+  fill: #344459;
+}
+
+.particle-hit-zone {
+  cursor: pointer;
+}
+
+.controls-stack {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0 14px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.controls-row.secondary-row {
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8ee;
+}
+
+.group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.sound-btn[aria-pressed="true"] {
+  background: #e6f6ef;
+  color: #0e624c;
+  border-color: #a9dec8;
+}
+
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  line-height: 1.52;
+  font-size: clamp(14.5px, 1.45vw, 19px);
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  background: var(--orange);
+  border: 1.5px solid #a86415;
+  border-radius: 50%;
+  flex: none;
+  margin-top: .42em;
+}
+
+.note p { margin: 0; }
+.note .cn { color: var(--muted); margin-top: 4px; }
+
+.live-insight {
+  margin-top: 8px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  background: #eef5fb;
+  border: 1px solid #d4e4f2;
+  color: #1c4c70;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: clamp(12.5px, 1.15vw, 15px);
+  font-weight: 550;
+}
+
+.disclaimer {
+  font-size: clamp(11.5px, 1.05vw, 13.5px);
+  color: #6c7a86;
+  margin: 10px 0 0;
+  line-height: 1.48;
+}
+
+/* Fullscreen support */
 .simulation:fullscreen,
 .simulation.full-fallback {
-  width: 100%; max-width: none; border: 0; border-radius: 0; overflow: auto;
-  padding: clamp(18px, 4vw, 60px);
-}
-.simulation.full-fallback { position: fixed; inset: 0; z-index: 10; }
-.air-simulation:is(:fullscreen, .full-fallback) {
-  display: flex; flex-direction: column; justify-content: safe center;
-}
-.air-simulation:is(:fullscreen, .full-fallback) .stage { flex-shrink: 0; max-height: 56vh; }
-.air-simulation:is(:fullscreen, .full-fallback) .stage svg { max-height: 51vh; }
-.air-simulation:is(:fullscreen, .full-fallback) .section-jump { display: none; }
-@media (max-width: 650px) {
-  .header-actions { justify-content: flex-start; }
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  padding: clamp(16px, 3.2vw, 48px);
 }
 
+.simulation.full-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.air-simulation:is(:fullscreen, .full-fallback) {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+
+.air-simulation:is(:fullscreen, .full-fallback) .stage {
+  flex-shrink: 0;
+  max-height: 52vh;
+}
+
+.air-simulation:is(:fullscreen, .full-fallback) .stage svg {
+  max-height: 48vh;
+}
+
+.air-simulation:is(:fullscreen, .full-fallback) .section-jump {
+  display: none;
+}
+
+/* Section 2: Material Comparison */
 .vibration-explorer { scroll-margin-top: 12px; }
 .vibration-explorer header { margin-bottom: 0; }
 .vibration-explorer :is(h2, h3, p, figure) { margin: 0; }
-.vibration-explorer h2 { font-size: clamp(23px, 2.85vw, 42px); line-height: 1.12; letter-spacing: -.025em; }
-.vibration-explorer .subtitle { margin-top: 7px; }
-.vibration-explorer button:disabled { opacity: .47; cursor: default; }
+.vibration-explorer h2 {
+  font-size: clamp(22px, 2.75vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.vibration-explorer .subtitle { margin-top: 6px; }
+
 .vibration-explorer .toolbar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  margin: clamp(15px, 2vw, 25px) 0 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: clamp(14px, 1.8vw, 22px) 0 12px;
 }
-.vibration-explorer .track-grid { display: grid; grid-template-columns: clamp(86px, 16vw, 204px) minmax(0, 1fr); gap: 8px 12px; }
+
+.scrubber-bar {
+  display: grid;
+  grid-template-columns: clamp(86px, 16vw, 204px) minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.scrubber-label {
+  font-size: clamp(12px, 1.15vw, 14px);
+  color: var(--muted);
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.time-readout {
+  font-variant-numeric: tabular-nums;
+  background: #edf2f7;
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.scrubber-track-wrap {
+  position: relative;
+  padding: 4px 0 16px;
+}
+
+.scrubber-track-wrap input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 6px;
+}
+
+.scrubber-marks {
+  position: relative;
+  height: 14px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.scrubber-mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.scrubber-mark::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.vibration-explorer .track-grid {
+  display: grid;
+  grid-template-columns: clamp(86px, 16vw, 204px) minmax(0, 1fr);
+  gap: 8px 12px;
+}
+
 .vibration-explorer .axis {
-  grid-column: 2; display: grid; grid-template-columns: auto 1fr auto;
-  align-items: end; gap: 8px; text-align: center; color: var(--muted);
-  font-size: clamp(11px, 1.25vw, 15px); font-weight: 650; line-height: 1.3;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(11px, 1.2vw, 14.5px);
+  font-weight: 650;
+  line-height: 1.3;
 }
+
 .vibration-explorer .axis span span { display: block; }
 .vibration-explorer .axis .source { text-align: left; }
 .vibration-explorer .axis .finish { text-align: right; }
-.vibration-explorer .axis .distance { position: relative; padding-bottom: 8px; margin-bottom: 7px; border-bottom: 1px solid #9aafc0; }
-.vibration-explorer .axis .distance::after {
-  content: ""; position: absolute; right: 0; bottom: -3px; width: 5px; height: 5px;
-  transform: rotate(45deg); border: solid #9aafc0; border-width: 1px 1px 0 0;
+.vibration-explorer .axis .distance {
+  position: relative;
+  padding-bottom: 7px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #9aafc0;
 }
-.vibration-explorer .medium { align-self: center; min-width: 0; padding: 4px 0 4px 10px; border-left: 4px solid var(--accent); }
-.vibration-explorer .medium h3 { font-size: clamp(15px, 2.05vw, 26px); line-height: 1.19; }
-.vibration-explorer .medium h3 span { font-size: .78em; font-weight: 650; }
-.vibration-explorer .material { color: var(--muted); font-size: clamp(12px, 1.3vw, 16px); margin-top: 3px; }
-.vibration-explorer .lane { height: clamp(86px, 8vw, 110px); min-width: 0; position: relative; border: 1px solid var(--edge); border-radius: 12px; background: var(--field); }
+.vibration-explorer .axis .distance::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: solid #9aafc0;
+  border-width: 1px 1px 0 0;
+}
+
+.vibration-explorer .medium {
+  align-self: center;
+  min-width: 0;
+  padding: 4px 0 4px 10px;
+  border-left: 4px solid var(--accent);
+}
+
+.vibration-explorer .medium h3 {
+  font-size: clamp(15px, 1.9vw, 24px);
+  line-height: 1.18;
+}
+
+.vibration-explorer .medium h3 .zh {
+  font-size: .78em;
+  font-weight: 650;
+}
+
+.vibration-explorer .material {
+  color: var(--muted);
+  font-size: clamp(12px, 1.2vw, 15px);
+  margin-top: 3px;
+}
+
+.vibration-explorer .lane {
+  height: clamp(72px, 7.2vw, 94px);
+  min-width: 0;
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--field);
+}
+
 .vibration-explorer .solid { --accent: #225ba5; --field: #eaf3ff; --edge: #c9dcf5; }
 .vibration-explorer .liquid { --accent: #057369; --field: #e7f6f2; --edge: #bde0d7; }
 .vibration-explorer .gas { --accent: #7245ad; --field: #f3edfc; --edge: #dfd0f1; }
-.vibration-explorer canvas { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.vibration-explorer .vacuum { --accent: #526071; --field: #eff2f6; --edge: #cfd8e3; }
+
+.vibration-explorer .lane.is-hidden,
+.vibration-explorer .medium.is-hidden {
+  display: none;
+}
+
+.vibration-explorer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+}
+
+.vibration-explorer .lane:not(.vacuum) canvas {
+  cursor: pointer;
+}
+
 .vibration-explorer .arrival {
-  position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
-  display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%;
-  background: var(--accent); color: white; font-size: 12px; font-weight: 800;
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
 }
+
 .vibration-explorer .arrival[hidden] { display: none; }
-.vibration-explorer figcaption { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 7px; padding: 13px 0; color: var(--muted); font-size: clamp(12px, 1.25vw, 15px); }
-.vibration-explorer .key { display: inline-flex; gap: 7px; align-items: center; }
-.vibration-explorer .particle-key { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); border: 1px solid #9b5109; flex: none; }
-.vibration-explorer .band { width: 19px; height: 12px; background: linear-gradient(90deg, #e5f0fc, #7ea9dc); border-right: 2px solid #225ba5; flex: none; }
-.vibration-explorer .vibration-note { border-top: 1px solid var(--line); padding: 11px 0; font-size: clamp(14px, 1.45vw, 18px); line-height: 1.45; }
-.vibration-explorer .vibration-note span { display: block; margin-top: 3px; color: var(--muted); }
-.vibration-explorer details { border-top: 1px solid var(--line); font-size: 14px; }
-.vibration-explorer summary { padding: 10px 0; width: fit-content; color: #193c55; font-weight: 680; cursor: pointer; }
-.vibration-explorer .evidence { padding: 0 0 12px; line-height: 1.5; }
-.vibration-explorer .evidence p { margin-top: 7px; }
-.vibration-explorer .speed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 2px 0 8px; }
-.vibration-explorer .speed-grid div { border-top: 3px solid var(--accent); padding: 6px 5px 2px; }
-.vibration-explorer .speed-grid b { display: block; color: var(--accent); font-size: clamp(14px, 2vw, 24px); font-variant-numeric: tabular-nums; }
-.vibration-explorer a { color: #125b87; }
-.vibration-explorer .model-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
-.vibration-explorer .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (min-width: 651px) and (max-height: 820px) {
-  .vibration-explorer:is(:fullscreen, .full-fallback) { padding-block: 21px; }
-  .vibration-explorer .toolbar { margin-top: 16px; }
-  .vibration-explorer .lane { height: clamp(78px, 11.7vh, 96px); }
+
+.vibration-explorer .vacuum-status {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
 }
+
+.vibration-explorer .vacuum-status[hidden] { display: none; }
+
+.vibration-explorer figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 7px;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.2vw, 14.5px);
+}
+
+.vibration-explorer .key {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.vibration-explorer .particle-key {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 1px solid #9b5109;
+  flex: none;
+}
+
+.vibration-explorer .band {
+  width: 19px;
+  height: 12px;
+  background: linear-gradient(90deg, #e5f0fc, #7ea9dc);
+  border-right: 2px solid #225ba5;
+  flex: none;
+}
+
+.vibration-explorer .vibration-note {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: clamp(14px, 1.4vw, 17.5px);
+  line-height: 1.48;
+}
+
+.vibration-explorer .vibration-note .zh-line {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.vibration-explorer details {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.vibration-explorer summary {
+  padding: 10px 0;
+  width: fit-content;
+  color: #193c55;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.vibration-explorer .evidence {
+  padding: 0 0 12px;
+  line-height: 1.5;
+}
+
+.vibration-explorer .evidence p { margin-top: 7px; }
+
+.vibration-explorer .speed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 2px 0 8px;
+}
+
+.vibration-explorer .speed-grid div {
+  border-top: 3px solid var(--accent);
+  padding: 6px 5px 2px;
+}
+
+.vibration-explorer .speed-grid b {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-variant-numeric: tabular-nums;
+}
+
+.vibration-explorer a { color: #125b87; }
+
+.vibration-explorer .model-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.vibration-explorer .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 651px) and (max-height: 860px) {
+  .vibration-explorer:is(:fullscreen, .full-fallback) { padding-block: 18px; }
+  .vibration-explorer .toolbar { margin-top: 12px; }
+  .vibration-explorer .lane { height: clamp(64px, 10vh, 84px); }
+}
+
+@media (max-width: 780px) {
+  .vibration-explorer .speed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 650px) {
+  header { flex-wrap: wrap; }
+  .header-actions { justify-content: flex-start; }
+  .controls-stack { padding: 12px 0; }
+  .group { gap: 6px; }
+  .stage { padding: 5px; }
+  .full { padding: 7px 12px; }
+  button { padding: 7px 11px; min-height: 38px; }
+  .segmented button { padding: 5px 8px; min-height: 32px; }
+  .primary { min-width: 104px; }
+  .note { font-size: 14.5px; }
+  .scrubber-bar { grid-template-columns: 1fr; gap: 4px; }
   .vibration-explorer header { gap: 8px; }
   .vibration-explorer .medium { padding-left: 6px; }
-  .vibration-explorer .medium h3 span { display: block; }
-  .vibration-explorer .lane { border-radius: 9px; }
-  .vibration-explorer .track-grid { gap: 7px; grid-template-columns: 65px minmax(0, 1fr); }
+  .vibration-explorer .medium h3 .zh { display: block; }
+  .vibration-explorer .lane { border-radius: 9px; height: 74px; }
+  .vibration-explorer .track-grid { gap: 7px; grid-template-columns: 72px minmax(0, 1fr); }
   .vibration-explorer .axis { gap: 5px; }
-  .vibration-explorer .arrival { width: 22px; height: 22px; right: 3px; font-size: 10px; }
+  .vibration-explorer .arrival { min-width: 22px; height: 22px; right: 3px; font-size: 10px; }
 }
 </style>
 </head>
 <body>
 <main id="app">
+
+<!-- ==================== SECTION 1: AIR WAVE ==================== -->
 <section class="simulation air-simulation" id="air-simulation" aria-labelledby="air-title">
-<header><div><div class="eyebrow">G4 SCIENCE &nbsp;·&nbsp; SOUND ENERGY</div><h1 id="air-title">How Do Sound Waves Travel?</h1><p class="subtitle" lang="zh-CN">声音是如何以波的形式传播的？</p></div><div class="header-actions"><button class="full" id="full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="fullText">Full screen 全屏</span></button><a class="section-jump" href="#vibration-explorer">Compare materials 比较介质 ↓</a></div></header>
-<div class="stage">
-<svg id="diagram" viewBox="0 0 1200 390" role="img" aria-labelledby="diagramTitle diagramDesc">
-<title id="diagramTitle">Animated sound wave in air 声波在空气中的传播</title><desc id="diagramDesc">A vibrating speaker produces travelling compressions and rarefactions. The orange air particle oscillates around its original position. 声源振动，空气粒子在原位置附近来回振动，疏密变化向右传播。</desc>
-<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="orangeArrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#c37b1e" stroke-width="1.5"/></marker></defs>
-<text x="65" y="31" font-size="19" text-anchor="middle">Sound source</text><text x="65" y="54" font-size="18" text-anchor="middle">声源</text>
-<text x="661" y="31" font-size="21" text-anchor="middle" font-weight="500">Air particles 空气粒子</text>
-<g id="speaker"><rect x="21" y="126" width="28" height="110" rx="2" fill="#64748b"/><path id="cone" d="M49 150 L91 115 L91 247 L49 212 Z" fill="#64748b"/></g>
-<g id="regions" style="display:none" aria-hidden="true"></g>
-<g id="particles" aria-hidden="true"></g>
-<g id="tracking" aria-hidden="true"><line id="equilibrium" x1="650" y1="100" x2="650" y2="266" stroke="#ba823e" stroke-width="1.2" stroke-dasharray="4 5" opacity=".55"/><line id="particleArrow" x1="637" y1="279" x2="663" y2="279" stroke="#c37b1e" stroke-width="1.5" marker-start="url(#orangeArrow)" marker-end="url(#orangeArrow)"/><circle id="tracked" cx="650" cy="181" r="7.5" fill="#e49a31" stroke="#fff" stroke-width="1.6"/></g>
-<line x1="120" y1="313" x2="1169" y2="313" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/><text x="645" y="342" font-size="19" text-anchor="middle">Direction of wave travel 波的传播方向</text>
-<circle cx="128" cy="373" r="6" fill="#e49a31"/><text x="143" y="379" font-size="18">Track the orange particle 观察橙色粒子</text>
-</svg></div>
-<div class="controls"><div class="group"><button class="primary" id="play" type="button" aria-pressed="true">Ⅱ Pause 暂停</button><button id="reset" type="button">↺ Reset 重置</button><button id="showRegions" type="button" aria-pressed="false">Show regions 显示疏密</button></div><div class="group"><span class="label">Animation speed 动画速度</span><div class="speed" role="group" aria-label="Animation speed 动画速度"><button type="button" data-speed="0.4" aria-pressed="false">Slow 慢速</button><button type="button" data-speed="1" aria-pressed="true">Normal 正常</button><button type="button" data-speed="1.8" aria-pressed="false">Fast 快速</button></div></div></div>
-<div class="note"><span class="dot" aria-hidden="true"></span><div><p><strong>Watch the orange particle.</strong> Air particles vibrate back and forth around their original positions, while the sound wave carries energy forward.</p><p class="cn" lang="zh-CN"><strong>注意观察橙色粒子：</strong>空气粒子在原来的位置附近来回振动，而声波将能量向前传递。</p></div></div>
-<p class="disclaimer">Simplified model, not to scale. The speed control changes the animation playback speed, not the physical speed of sound. 本模型为简化示意，非真实比例；速度按钮仅改变动画播放速度，并不改变真实声速。</p>
+  <header>
+    <div>
+      <div class="eyebrow">G4 SCIENCE &nbsp;·&nbsp; SOUND ENERGY</div>
+      <h1 id="air-title"><span class="en">How Do Sound Waves Travel?</span><span class="zh-only" lang="zh-CN">声音是如何以波的形式传播的？</span></h1>
+      <p class="subtitle bi-zh" lang="zh-CN">声音是如何以波的形式传播的？</p>
+    </div>
+    <div class="header-actions">
+      <div class="segmented lang-switch" role="group" aria-label="Language 语言">
+        <button type="button" data-lang-choice="bi" aria-pressed="true">双语</button>
+        <button type="button" data-lang-choice="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-choice="zh" aria-pressed="false">中文</button>
+      </div>
+      <button class="full" id="full" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span id="fullText"><span class="en">Full screen</span><span class="bi-space"></span><span class="zh" lang="zh-CN">全屏</span></span>
+      </button>
+      <a class="section-jump" href="#vibration-explorer"><span class="en">Compare materials</span><span class="bi-space"></span><span class="zh" lang="zh-CN">比较介质</span> ↓</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <svg id="diagram" viewBox="0 0 1200 400" role="img" aria-labelledby="diagramTitle diagramDesc">
+      <title id="diagramTitle">Animated sound wave in air 声波在空气中的传播</title>
+      <desc id="diagramDesc">A vibrating speaker produces travelling compressions and rarefactions that reach an ear on the right. Click any particle to track its back-and-forth motion around its original position. 声源振动产生疏密波传向右侧耳膜，点击任意粒子即可观察它在原位附近来回振动。</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+          <path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="orangeArrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+          <path d="M1 1 L7 4 L1 7" fill="none" stroke="#c37b1e" stroke-width="1.5"/>
+        </marker>
+      </defs>
+
+      <!-- Top Labels -->
+      <text id="svgSourceEn" x="62" y="29" font-size="18" text-anchor="middle" font-weight="600">Sound source</text>
+      <text id="svgSourceZh" x="62" y="51" font-size="17" text-anchor="middle" fill="#596574">声源</text>
+
+      <text id="svgAirLabel" x="580" y="30" font-size="20" text-anchor="middle" font-weight="600">Air particles 空气粒子</text>
+
+      <text id="svgEarEn" x="1126" y="29" font-size="18" text-anchor="middle" font-weight="600">Ear / Eardrum</text>
+      <text id="svgEarZh" x="1126" y="51" font-size="17" text-anchor="middle" fill="#596574">耳朵 / 鼓膜</text>
+
+      <!-- Speaker -->
+      <g id="speaker">
+        <rect x="20" y="126" width="28" height="110" rx="3" fill="#64748b"/>
+        <path id="cone" d="M48 150 L90 115 L90 247 L48 212 Z" fill="#64748b"/>
+      </g>
+
+      <!-- Receiver (Ear + Vibrating Eardrum) -->
+      <g id="receiver" aria-hidden="true">
+        <!-- Ear canal funnel -->
+        <path d="M1070 154 L1106 164 L1106 198 L1070 208" fill="#eef3f8" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <!-- Outer ear silhouette -->
+        <path d="M1118 118 C1154 114, 1172 146, 1166 184 C1162 214, 1146 244, 1122 242 C1108 240, 1106 226, 1114 216" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M1126 142 C1145 144, 1151 164, 1144 185 C1139 198, 1130 206, 1122 204" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Subtle reception pulse arcs -->
+        <path id="earPulse1" d="M1122 162 Q1132 181 1122 200" fill="none" stroke="#e49a31" stroke-width="2.2" stroke-linecap="round" opacity="0"/>
+        <path id="earPulse2" d="M1132 152 Q1146 181 1132 210" fill="none" stroke="#e49a31" stroke-width="1.8" stroke-linecap="round" opacity="0"/>
+        <!-- Vibrating Eardrum membrane -->
+        <path id="eardrum" d="M1106 162 Q1106 181 1106 200" fill="none" stroke="#d97706" stroke-width="4.2" stroke-linecap="round"/>
+        <text id="svgEardrumLabel" x="1108" y="264" font-size="13.5" text-anchor="middle" fill="#9a5612" font-weight="600">Eardrum 鼓膜</text>
+      </g>
+
+      <!-- Compression / Rarefaction overlays -->
+      <g id="regions" style="display:none" aria-hidden="true"></g>
+      <g id="regionLabels" style="display:none" aria-hidden="true">
+        <text id="compLabel" y="76" font-size="13.5" font-weight="650" text-anchor="middle" fill="#1e5982">Compression 密集</text>
+        <text id="rareLabel" y="76" font-size="13.5" font-weight="650" text-anchor="middle" fill="#9b611e">Rarefaction 稀疏</text>
+      </g>
+
+      <!-- Air Particles -->
+      <g id="particles" aria-hidden="true"></g>
+
+      <!-- Tracked Particle Layer -->
+      <g id="tracking" aria-hidden="true">
+        <line id="equilibrium" x1="580" y1="98" x2="580" y2="266" stroke="#ba823e" stroke-width="1.4" stroke-dasharray="4 5" opacity=".68"/>
+        <line id="particleArrow" x1="567" y1="279" x2="593" y2="279" stroke="#c37b1e" stroke-width="1.6" marker-start="url(#orangeArrow)" marker-end="url(#orangeArrow)"/>
+        <circle id="trackedHalo" cx="580" cy="181" r="11" fill="#e49a31" opacity=".18"/>
+        <circle id="tracked" cx="580" cy="181" r="7.5" fill="#e49a31" stroke="#fff" stroke-width="1.8"/>
+      </g>
+
+      <!-- Clickable overlay for easy particle selection -->
+      <rect id="particleHitZone" class="particle-hit-zone" x="110" y="92" width="945" height="184" fill="transparent"/>
+
+      <!-- Direction Arrow -->
+      <line x1="120" y1="318" x2="1045" y2="318" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <text id="svgDirectionLabel" x="582" y="346" font-size="18.5" text-anchor="middle">Direction of wave travel 波的传播方向</text>
+
+      <!-- Bottom Legend -->
+      <circle cx="128" cy="379" r="6" fill="#e49a31" stroke="#9b5109" stroke-width="1"/>
+      <text id="svgLegendLabel" x="143" y="384" font-size="16.5">Track the orange particle — click any dot to switch 观察橙色粒子（点击任意粒子可切换追踪）</text>
+    </svg>
+  </div>
+
+  <div class="controls-stack">
+    <!-- Row 1: Playback, Wave Mode, Regions, Sound -->
+    <div class="controls-row">
+      <div class="group">
+        <button class="primary" id="play" type="button" aria-pressed="true"></button>
+        <button id="reset" type="button"><span class="en">↺ Reset</span><span class="bi-space"></span><span class="zh" lang="zh-CN">重置</span></button>
+        <div class="segmented" role="group" aria-label="Wave mode 波形模式">
+          <button type="button" data-wave-mode="continuous" aria-pressed="true"><span class="en">Continuous</span><span class="bi-space"></span><span class="zh" lang="zh-CN">连续波</span></button>
+          <button type="button" data-wave-mode="pulse" aria-pressed="false"><span class="en">Single pulse</span><span class="bi-space"></span><span class="zh" lang="zh-CN">单次脉冲</span></button>
+        </div>
+        <button id="showRegions" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="group">
+        <button id="airSound" class="sound-btn" type="button" aria-pressed="false"></button>
+        <div class="control-pair">
+          <span class="label"><span class="en">Playback</span><span class="bi-space"></span><span class="zh" lang="zh-CN">播放速度</span></span>
+          <div class="segmented" role="group" aria-label="Animation playback speed 动画播放速度">
+            <button type="button" data-speed="0.4" aria-pressed="false"><span class="en">Slow</span><span class="bi-space"></span><span class="zh" lang="zh-CN">慢</span></button>
+            <button type="button" data-speed="1" aria-pressed="true"><span class="en">Normal</span><span class="bi-space"></span><span class="zh" lang="zh-CN">正常</span></button>
+            <button type="button" data-speed="1.8" aria-pressed="false"><span class="en">Fast</span><span class="bi-space"></span><span class="zh" lang="zh-CN">快</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Sound Energy Properties (Loudness, Pitch) & Particle Layout -->
+    <div class="controls-row secondary-row">
+      <div class="group">
+        <div class="control-pair">
+          <span class="label"><span class="en">Loudness (Amplitude)</span><span class="bi-space"></span><span class="zh" lang="zh-CN">响度（振幅）</span></span>
+          <div class="segmented" role="group" aria-label="Loudness 响度">
+            <button type="button" data-loudness="soft" aria-pressed="false"><span class="en">Soft</span><span class="bi-space"></span><span class="zh" lang="zh-CN">轻</span></button>
+            <button type="button" data-loudness="normal" aria-pressed="true"><span class="en">Normal</span><span class="bi-space"></span><span class="zh" lang="zh-CN">中</span></button>
+            <button type="button" data-loudness="loud" aria-pressed="false"><span class="en">Loud</span><span class="bi-space"></span><span class="zh" lang="zh-CN">响</span></button>
+          </div>
+        </div>
+
+        <div class="control-pair">
+          <span class="label"><span class="en">Pitch (Frequency)</span><span class="bi-space"></span><span class="zh" lang="zh-CN">音调（频率）</span></span>
+          <div class="segmented" role="group" aria-label="Pitch 音调">
+            <button type="button" data-pitch="low" aria-pressed="false"><span class="en">Low</span><span class="bi-space"></span><span class="zh" lang="zh-CN">低</span></button>
+            <button type="button" data-pitch="medium" aria-pressed="true"><span class="en">Medium</span><span class="bi-space"></span><span class="zh" lang="zh-CN">中</span></button>
+            <button type="button" data-pitch="high" aria-pressed="false"><span class="en">High</span><span class="bi-space"></span><span class="zh" lang="zh-CN">高</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-pair">
+        <span class="label"><span class="en">Air layout</span><span class="bi-space"></span><span class="zh" lang="zh-CN">粒子排布</span></span>
+        <div class="segmented" role="group" aria-label="Air particle layout 粒子排布">
+          <button type="button" data-layout="natural" aria-pressed="true"><span class="en">Natural</span><span class="bi-space"></span><span class="zh" lang="zh-CN">自然散乱</span></button>
+          <button type="button" data-layout="grid" aria-pressed="false"><span class="en">Grid</span><span class="bi-space"></span><span class="zh" lang="zh-CN">整齐网格</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <p class="en"><strong>Watch the orange particle (or click any particle).</strong> Air particles vibrate back and forth around their home positions, while the sound wave carries energy forward to vibrate the eardrum.</p>
+      <p class="cn zh" lang="zh-CN"><strong>观察橙色粒子（也可点击任意蓝点切换）：</strong>空气粒子只在原位置附近来回振动，并不随波前进；真正向前传递到鼓膜的是声波的能量。</p>
+      <div class="live-insight" id="airInsight"></div>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    <span class="en">Simplified model, not to scale. Playback speed changes animation speed only; changing pitch or loudness does not change the speed of sound in air.</span><span class="bi-space"></span><span class="zh" lang="zh-CN">本模型为简化示意，非真实比例；播放速度仅改变动画快慢，改变响度或音调不会改变空气中的真实声速。</span>
+  </p>
 </section>
 
+<!-- ==================== SECTION 2: MATERIALS & VACUUM ==================== -->
 <section class="simulation vibration-explorer" id="vibration-explorer" aria-labelledby="vibration-title" tabindex="-1">
   <header>
     <div>
-      <h2 id="vibration-title">How do particles pass on vibrations?</h2>
-      <p class="subtitle" lang="zh-CN">粒子如何传递振动？概念示意图</p>
+      <h2 id="vibration-title"><span class="en">How do particles pass on vibrations?</span><span class="zh-only" lang="zh-CN">不同介质中的粒子如何传递振动？</span></h2>
+      <p class="subtitle bi-zh" lang="zh-CN">粒子如何传递振动？固体、液体、气体与真空对比</p>
     </div>
-    <button class="full" id="vibration-full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span id="vibration-full-text">Full screen 全屏</span></button>
+    <div class="header-actions">
+      <div class="segmented lang-switch" role="group" aria-label="Language 语言">
+        <button type="button" data-lang-choice="bi" aria-pressed="true">双语</button>
+        <button type="button" data-lang-choice="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-choice="zh" aria-pressed="false">中文</button>
+      </div>
+      <button class="full" id="vibration-full" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span id="vibration-full-text"><span class="en">Full screen</span><span class="bi-space"></span><span class="zh" lang="zh-CN">全屏</span></span>
+      </button>
+    </div>
   </header>
 
   <div class="toolbar" role="group" aria-label="Animation controls 动画控制">
-    <button class="primary" id="vibration-play" type="button">▶ Send a pulse 发出振动</button>
-    <button id="vibration-step" type="button">Step 单步</button>
-    <button id="vibration-slow" type="button" aria-pressed="false">Slow motion 慢放</button>
-    <button id="vibration-reset" type="button" disabled>Reset 重置</button>
+    <div class="group">
+      <button class="primary" id="vibration-play" type="button"></button>
+      <button id="vibration-step-back" type="button" disabled>◀ <span class="en">Back</span><span class="bi-space"></span><span class="zh" lang="zh-CN">后退</span></button>
+      <button id="vibration-step" type="button"><span class="en">Step</span><span class="bi-space"></span><span class="zh" lang="zh-CN">前进</span> ▶</button>
+      <button id="vibration-slow" type="button" aria-pressed="false"><span class="en">Slow motion</span><span class="bi-space"></span><span class="zh" lang="zh-CN">慢放</span></button>
+      <button id="vibration-reset" type="button" disabled><span class="en">↺ Reset</span><span class="bi-space"></span><span class="zh" lang="zh-CN">重置</span></button>
+    </div>
+    <div class="group">
+      <button id="vibration-vacuum-toggle" type="button" aria-pressed="true"><span class="en">Vacuum lane</span><span class="bi-space"></span><span class="zh" lang="zh-CN">显示真空</span></button>
+      <button id="vibration-sound" class="sound-btn" type="button" aria-pressed="false"></button>
+    </div>
   </div>
 
-  <figure aria-label="The same pulse travels through steel, water and air. 比较振动在钢、水和空气中的传播。">
+  <!-- Timeline Scrubber -->
+  <div class="scrubber-bar">
+    <div class="scrubber-label">
+      <span><span class="en">Timeline</span><span class="bi-space"></span><span class="zh" lang="zh-CN">时间轴</span></span>
+      <span class="time-readout" id="vibration-time">0.0 s</span>
+    </div>
+    <div class="scrubber-track-wrap">
+      <input id="vibration-scrubber" type="range" min="0" max="8.9" step="0.02" value="0" aria-label="Animation timeline scrubber 动画时间轴">
+      <div class="scrubber-marks" id="vibration-marks" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <figure aria-label="The same pulse travels through steel, water, air and vacuum. 比较振动在钢、水、空气与真空中的传播。">
     <div class="track-grid">
       <div class="axis">
-        <span class="source">Sound source<span lang="zh-CN">声源</span></span>
-        <span class="distance">Same distance<span lang="zh-CN">相同距离</span></span>
-        <span class="finish">Finish<span lang="zh-CN">终点</span></span>
+        <span class="source"><span class="en">Sound source</span><span class="zh" lang="zh-CN">声源</span></span>
+        <span class="distance"><span class="en">Same distance</span><span class="zh" lang="zh-CN">相同距离</span></span>
+        <span class="finish"><span class="en">Finish</span><span class="zh" lang="zh-CN">终点</span></span>
       </div>
-      <div class="medium solid"><h3>Solid <span lang="zh-CN">固体</span></h3><p class="material">Steel <span lang="zh-CN">钢</span></p></div>
+
+      <div class="medium solid">
+        <h3><span class="en">Solid</span><span class="bi-space"></span><span class="zh" lang="zh-CN">固体</span></h3>
+        <p class="material"><span class="en">Steel</span><span class="bi-space"></span><span class="zh" lang="zh-CN">钢</span></p>
+      </div>
       <div class="lane solid">
-        <canvas id="vibration-solid" role="img" aria-label="Steel particles are tightly packed in rows. 钢中的粒子紧密而整齐地排列。"></canvas>
+        <canvas id="vibration-solid" role="img" aria-label="Steel particles are tightly packed in neat rows. 钢中的粒子紧密而整齐地排列。"></canvas>
         <span class="arrival" hidden aria-label="First to arrive 最先到达">1st</span>
       </div>
-      <div class="medium liquid"><h3>Liquid <span lang="zh-CN">液体</span></h3><p class="material">Water <span lang="zh-CN">水</span></p></div>
+
+      <div class="medium liquid">
+        <h3><span class="en">Liquid</span><span class="bi-space"></span><span class="zh" lang="zh-CN">液体</span></h3>
+        <p class="material"><span class="en">Water</span><span class="bi-space"></span><span class="zh" lang="zh-CN">水</span></p>
+      </div>
       <div class="lane liquid">
         <canvas id="vibration-liquid" role="img" aria-label="Water particles are close together and irregularly arranged. 水中的粒子彼此靠近，排列不规则。"></canvas>
         <span class="arrival" hidden aria-label="Second to arrive 第二个到达">2nd</span>
       </div>
-      <div class="medium gas"><h3>Gas <span lang="zh-CN">气体</span></h3><p class="material">Air <span lang="zh-CN">空气</span></p></div>
+
+      <div class="medium gas">
+        <h3><span class="en">Gas</span><span class="bi-space"></span><span class="zh" lang="zh-CN">气体</span></h3>
+        <p class="material"><span class="en">Air</span><span class="bi-space"></span><span class="zh" lang="zh-CN">空气</span></p>
+      </div>
       <div class="lane gas">
         <canvas id="vibration-gas" role="img" aria-label="Air particles are spread apart. 空气中的粒子相隔较远。"></canvas>
         <span class="arrival" hidden aria-label="Third to arrive 第三个到达">3rd</span>
       </div>
+
+      <div class="medium vacuum" id="vacuum-medium">
+        <h3><span class="en">Vacuum</span><span class="bi-space"></span><span class="zh" lang="zh-CN">真空</span></h3>
+        <p class="material"><span class="en">Outer space</span><span class="bi-space"></span><span class="zh" lang="zh-CN">太空</span></p>
+      </div>
+      <div class="lane vacuum" id="vacuum-lane">
+        <canvas id="vibration-vacuum" role="img" aria-label="A vacuum has no particles so sound cannot travel. 真空中没有粒子，声音无法传播。"></canvas>
+        <span class="vacuum-status" id="vacuum-status" hidden><span class="en">No sound</span><span class="bi-space"></span><span class="zh" lang="zh-CN">无声音</span></span>
+      </div>
     </div>
+
     <figcaption>
-      <span class="key"><span class="particle-key" aria-hidden="true"></span>Tracked particle <span lang="zh-CN">追踪粒子</span></span>
-      <span class="key"><span class="band" aria-hidden="true"></span>Travelling vibration <span lang="zh-CN">正在传播的振动</span></span>
+      <span class="key"><span class="particle-key" aria-hidden="true"></span><span class="en">Tracked particle (click any dot to switch)</span><span class="bi-space"></span><span class="zh" lang="zh-CN">追踪粒子（点击任意粒子可切换）</span></span>
+      <span class="key"><span class="band" aria-hidden="true"></span><span class="en">Travelling vibration</span><span class="bi-space"></span><span class="zh" lang="zh-CN">正在传播的振动</span></span>
     </figcaption>
   </figure>
 
   <p class="vibration-note">
-    <strong>Watch the orange dots.</strong> Particles move back and forth as they pass the vibration to their neighbours.
-    <span lang="zh-CN"><strong>观察橙色粒子。</strong>粒子在原位置附近来回运动，把振动传给周围的粒子。</span>
+    <span class="en"><strong>Watch the orange dots and the vacuum lane.</strong> Particles vibrate in place to pass energy to their neighbours. Without particles (vacuum), sound cannot travel at all.</span>
+    <span class="zh-line zh" lang="zh-CN"><strong>观察橙色粒子和真空道：</strong>粒子在原位附近来回运动，把振动传给相邻粒子；没有粒子的真空无法传播声音。</span>
   </p>
 
   <details>
-    <summary>Reveal measured sound speeds <span lang="zh-CN">查看真实声速</span></summary>
+    <summary><span class="en">Reveal measured sound speeds</span><span class="bi-space"></span><span class="zh" lang="zh-CN">查看真实声速</span></summary>
     <div class="evidence">
       <div class="speed-grid">
-        <div class="solid">Steel 钢<b>≈ 5,960 m/s</b></div>
-        <div class="liquid">Fresh water 淡水<b>≈ 1,480 m/s</b></div>
-        <div class="gas">Air 空气<b>≈ 343 m/s</b></div>
+        <div class="solid"><span class="en">Steel</span><span class="bi-space"></span><span class="zh" lang="zh-CN">钢</span><b>≈ 5,960 m/s</b></div>
+        <div class="liquid"><span class="en">Fresh water</span><span class="bi-space"></span><span class="zh" lang="zh-CN">淡水</span><b>≈ 1,480 m/s</b></div>
+        <div class="gas"><span class="en">Air</span><span class="bi-space"></span><span class="zh" lang="zh-CN">空气</span><b>≈ 343 m/s</b></div>
+        <div class="vacuum"><span class="en">Vacuum</span><span class="bi-space"></span><span class="zh" lang="zh-CN">真空</span><b>0 m/s</b></div>
       </div>
-      <p>In these materials, sound travels fastest through steel, then water, then air.<br><span lang="zh-CN">在这三种材料中，声音在钢中传播最快，其次是水，再其次是空气。</span></p>
-      <p>Sound speed depends on how strongly a material resists compression and on its density.<br><span lang="zh-CN">声速取决于材料有多难被压缩，也取决于它的密度。</span></p>
-      <p>Air and water at 20 °C. Steel value for a longitudinal wave. <span lang="zh-CN">空气和水为 20 °C，钢采用纵波声速。</span> <a href="https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound" target="_blank" rel="noopener">OpenStax</a></p>
+      <p><span class="en">In these materials, sound travels fastest through steel, then water, then air — and cannot travel through a vacuum.</span><br><span class="zh" lang="zh-CN">在这几种情况中，声音在钢中传播最快，其次是水，再其次是空气；而在真空中无法传播。</span></p>
+      <p><span class="en">Sound speed depends on how strongly a material resists compression and on its density.</span><br><span class="zh" lang="zh-CN">声速取决于材料有多难被压缩，也取决于它的密度。</span></p>
+      <p><span class="en">Air and water at 20 °C. Steel value for a longitudinal wave.</span> <span class="zh" lang="zh-CN">空气和水为 20 °C，钢采用纵波声速。</span> <a href="https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound" target="_blank" rel="noopener">OpenStax</a></p>
     </div>
   </details>
-  <p class="model-note">Concept model. Particle motion is magnified and the animation times are illustrative.<br><span lang="zh-CN">概念示意图。粒子的位移已放大，动画中的传播用时为示意。</span></p>
+
+  <p class="model-note">
+    <span class="en">Concept model. Particle motion is magnified and the animation times are illustrative. Tip: press Space to play/pause, or Left/Right arrow keys to step.</span><br>
+    <span class="zh" lang="zh-CN">概念示意图。粒子的位移已放大，动画中的传播用时为示意。提示：可按空格键播放/暂停，或用左右方向键单步控制。</span>
+  </p>
   <div id="vibration-status" class="sr-only" aria-live="polite"></div>
 </section>
+
 </main>
+
 <script>
 (() => {
 'use strict';
+
+/* ==================== SHARED LANGUAGE & FULLSCREEN ==================== */
+let langMode = 'bi';
+const langListeners = [];
+
+function t(en, zh) {
+  if (langMode === 'en') return en;
+  if (langMode === 'zh') return zh;
+  return `${en} ${zh}`;
+}
+
+function setLangMode(mode) {
+  langMode = mode;
+  document.documentElement.setAttribute('data-lang', mode);
+  document.querySelectorAll('[data-lang-choice]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.langChoice === mode));
+  });
+  langListeners.forEach(fn => fn());
+}
+
+document.querySelectorAll('[data-lang-choice]').forEach(btn => {
+  btn.addEventListener('click', () => setLangMode(btn.dataset.langChoice));
+});
 
 function fullscreenElement() {
   return document.fullscreenElement || document.webkitFullscreenElement;
 }
 
-function setupFullscreen(section, button, label) {
+function setupFullscreen(section, button, labelEl) {
   const fallback = 'full-fallback';
   function updateLabel() {
     const active = fullscreenElement() === section || section.classList.contains(fallback);
-    label.textContent = active ? 'Exit full screen 退出全屏' : 'Full screen 全屏';
+    labelEl.innerHTML = active
+      ? '<span class="en">Exit full screen</span><span class="bi-space"></span><span class="zh" lang="zh-CN">退出全屏</span>'
+      : '<span class="en">Full screen</span><span class="bi-space"></span><span class="zh" lang="zh-CN">全屏</span>';
   }
 
   button.addEventListener('click', async () => {
@@ -240,68 +1087,660 @@ function setupFullscreen(section, button, label) {
       updateLabel();
     }
   });
+  langListeners.push(updateLabel);
 }
 
-// Air wave animation
-(()=>{'use strict';
-const ns='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
-const start=120, end=1160, dx=20, rows=5, count=Math.floor((end-start)/dx)+1, mid=Math.floor(count/2), trackX=start+mid*dx, waveLength=170, amplitude=8.8, k=2*Math.PI/waveLength, frequency=.78, centerY=181;
-let time=0, speed=1, playing=true, show=false, last=null;
-const dots=[];const group=$('particles');
-for(let i=0;i<count;i++){const x=start+i*dx;for(let r=0;r<rows;r++){if(i===mid&&r===2)continue;const y=centerY+(r-2)*31;const dot=make('circle',{cx:x,cy:y,r:4.25,fill:'#328bc7'});group.appendChild(dot);dots.push({dot,x});}}
-const line=$('equilibrium'),pArrow=$('particleArrow');line.setAttribute('x1',trackX);line.setAttribute('x2',trackX);pArrow.setAttribute('x1',trackX-amplitude-4);pArrow.setAttribute('x2',trackX+amplitude+4);
-const regions=$('regions'), bands=[];
-for(let i=0;i<2*(Math.ceil((end-start)/waveLength)+2);i++){const dense=i%2===0;const g=make('g',{}),rect=make('rect',{y:89,width:44,height:174,rx:9,fill:dense?'#328bc7':'#e49a31',opacity:'.10'}),txt=make('text',{'font-size':13,'text-anchor':'middle',y:75,fill:dense?'#245e86':'#9b611e'});txt.textContent=dense?'Compression 密集':'Rarefaction 稀疏';g.append(rect,txt);regions.appendChild(g);bands.push({g,dense,index:i});}
-const displacement=x=>amplitude*Math.sin(2*Math.PI*frequency*time-k*(x-start));
-function render(){for(const {dot,x} of dots)dot.setAttribute('cx',(x+displacement(x)).toFixed(2));$('tracked').setAttribute('cx',(trackX+displacement(trackX)).toFixed(2));const edge=91+displacement(start)*.8;$('cone').setAttribute('d',`M49 150 L${edge} 115 L${edge} 247 L49 212 Z`);if(show){let shift=(frequency*time*waveLength)%waveLength;for(const {g,index} of bands){const x=start-waveLength+shift+index*waveLength/2;g.setAttribute('transform',`translate(${x-22} 0)`);g.firstChild.setAttribute('x',0);g.lastChild.setAttribute('x',22);g.lastChild.style.display=(index===6||index===7)?'':'none';g.setAttribute('visibility',x>=start+25&&x<=end-25?'visible':'hidden');}}}
-function loop(now){if(last===null)last=now;const dt=Math.min((now-last)/1000,.05);last=now;if(playing){time+=dt*speed;render();}requestAnimationFrame(loop);}
-function updatePlay(){const b=$('play');b.textContent=playing?'Ⅱ Pause 暂停':'▶ Play 播放';b.setAttribute('aria-pressed',String(playing));}
-$('play').addEventListener('click',()=>{playing=!playing;updatePlay();});
-$('reset').addEventListener('click',()=>{time=0;speed=1;playing=true;updatePlay();document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===speed)));render();});
-document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>{speed=Number(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));}));
-$('showRegions').addEventListener('click',()=>{show=!show;$('showRegions').setAttribute('aria-pressed',String(show));$('showRegions').textContent=show?'Hide regions 隐藏疏密':'Show regions 显示疏密';regions.style.display=show?'':'none';render();});
-const airSimulation = $('air-simulation');
-setupFullscreen(airSimulation, $('full'), $('fullText'));
-document.addEventListener('keydown', event => {
-  if (event.code !== 'Space' || event.target !== document.body) return;
-  const activeSection = fullscreenElement() || document.querySelector('.full-fallback');
-  if (activeSection ? activeSection !== airSimulation : airSimulation.getBoundingClientRect().bottom <= innerHeight / 2) return;
-  event.preventDefault();
-  playing = !playing;
-  updatePlay();
-});
-document.addEventListener('visibilitychange',()=>{last=null;});render();requestAnimationFrame(loop);
+/* ==================== SHARED WEB AUDIO ENGINE (OFFLINE) ==================== */
+const SoundFX = (() => {
+  let ctx = null;
+  let continuousOsc = null;
+  let continuousGain = null;
+
+  function ensureContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function setContinuousTone(active, freqHz, gainLevel) {
+    if (!active) {
+      if (continuousGain && ctx) {
+        const now = ctx.currentTime;
+        continuousGain.gain.cancelScheduledValues(now);
+        continuousGain.gain.setTargetAtTime(0.0001, now, 0.03);
+      }
+      return;
+    }
+    const c = ensureContext();
+    if (!c) return;
+    if (!continuousOsc) {
+      continuousOsc = c.createOscillator();
+      continuousGain = c.createGain();
+      continuousOsc.type = 'sine';
+      continuousGain.gain.value = 0.0001;
+      continuousOsc.connect(continuousGain);
+      continuousGain.connect(c.destination);
+      continuousOsc.start();
+    }
+    const now = c.currentTime;
+    continuousOsc.frequency.cancelScheduledValues(now);
+    continuousOsc.frequency.setTargetAtTime(freqHz, now, 0.04);
+    continuousGain.gain.cancelScheduledValues(now);
+    continuousGain.gain.setTargetAtTime(gainLevel, now, 0.04);
+  }
+
+  function playChime(freqHz, duration = 0.28, volume = 0.16, type = 'triangle') {
+    const c = ensureContext();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqHz, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playPulseTap(volume = 0.12) {
+    const c = ensureContext();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(170, now);
+    osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  }
+
+  return { setContinuousTone, playChime, playPulseTap };
 })();
 
-// Vibration comparison across materials
+/* ==================== SECTION 1: AIR WAVE SIMULATION ==================== */
+const airSection = document.getElementById('air-simulation');
+let airApi = null;
+
 (() => {
-  const app = document.getElementById('vibration-explorer');
-  const play = document.getElementById('vibration-play');
-  const step = document.getElementById('vibration-step');
-  const slow = document.getElementById('vibration-slow');
-  const reset = document.getElementById('vibration-reset');
-  const full = document.getElementById('vibration-full');
+  const ns = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const make = (tag, attrs) => {
+    const el = document.createElementNS(ns, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  };
+
+  const start = 120;
+  const end = 1044; // leaves space for eardrum on the right
+  const dx = 21;
+  const rows = 5;
+  const centerY = 181;
+  const rowStep = 31;
+  const cols = Math.floor((end - start) / dx) + 1;
+  const waveSpeed = 136.5; // constant physical wave speed in air (px/s)
+
+  const loudnessMap = {
+    soft:   { amplitude: 4.5,  gain: 0.045, pulseVol: 0.09 },
+    normal: { amplitude: 8.6,  gain: 0.10,  pulseVol: 0.16 },
+    loud:   { amplitude: 12.2, gain: 0.18,  pulseVol: 0.24 }
+  };
+
+  const pitchMap = {
+    low:    { frequency: 0.55, waveLength: waveSpeed / 0.55, hz: 220 },
+    medium: { frequency: 0.78, waveLength: waveSpeed / 0.78, hz: 330 },
+    high:   { frequency: 1.05, waveLength: waveSpeed / 1.05, hz: 440 }
+  };
+
+  let time = 0;
+  let playbackSpeed = 1;
+  let playing = true;
+  let showRegions = false;
+  let waveMode = 'continuous'; // 'continuous' | 'pulse'
+  let loudness = 'normal';
+  let pitch = 'medium';
+  let layoutMode = 'natural'; // 'natural' | 'grid'
+  let soundOn = false;
+  let pulseFinished = false;
+  let earChimePlayed = false;
+  let lastFrame = null;
+
+  // Build particles with deterministic natural jitter
+  const particlesGroup = $('particles');
+  const particles = [];
+  const defaultTrackCol = Math.floor(cols / 2);
+  const defaultTrackRow = 2;
+  let trackedIndex = 0;
+
+  for (let i = 0; i < cols; i++) {
+    const gridX = start + i * dx;
+    for (let r = 0; r < rows; r++) {
+      const gridY = centerY + (r - 2) * rowStep;
+      const seed = i * 17.31 + r * 31.73;
+      const jitterX = Math.sin(seed * 1.91) * 4.4;
+      const jitterY = Math.cos(seed * 2.47) * 7.5;
+      const isCenterDefault = (i === defaultTrackCol && r === defaultTrackRow);
+      const natX = isCenterDefault ? gridX : Math.max(start, Math.min(end, gridX + jitterX));
+      const natY = isCenterDefault ? gridY : Math.max(106, Math.min(256, gridY + jitterY));
+      const dot = make('circle', { cx: natX, cy: natY, r: 4.3, fill: '#328bc7' });
+      particlesGroup.appendChild(dot);
+      if (isCenterDefault) trackedIndex = particles.length;
+      particles.push({ dot, gridX, gridY, natX, natY, x: natX, y: natY });
+    }
+  }
+
+  // Regions (compression / rarefaction vertical highlights)
+  const regionsGroup = $('regions');
+  const regionLabelsGroup = $('regionLabels');
+  const compLabel = $('compLabel');
+  const rareLabel = $('rareLabel');
+  const bands = [];
+  const maxBands = 24;
+  for (let i = 0; i < maxBands; i++) {
+    const dense = i % 2 === 0;
+    const rect = make('rect', {
+      y: 90, width: 42, height: 176, rx: 9,
+      fill: dense ? '#328bc7' : '#e49a31',
+      opacity: dense ? '.12' : '.10',
+      visibility: 'hidden'
+    });
+    regionsGroup.appendChild(rect);
+    bands.push({ rect, dense });
+  }
+
+  function currentParams() {
+    const L = loudnessMap[loudness];
+    const P = pitchMap[pitch];
+    return {
+      amplitude: L.amplitude,
+      gain: L.gain,
+      pulseVol: L.pulseVol,
+      frequency: P.frequency,
+      waveLength: P.waveLength,
+      hz: P.hz,
+      k: (2 * Math.PI) / P.waveLength,
+      pulseDuration: 1 / P.frequency
+    };
+  }
+
+  function applyParticleLayout() {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x = layoutMode === 'natural' ? p.natX : p.gridX;
+      p.y = layoutMode === 'natural' ? p.natY : p.gridY;
+      p.dot.setAttribute('cy', p.y.toFixed(1));
+      p.dot.setAttribute('visibility', i === trackedIndex ? 'hidden' : 'visible');
+    }
+    updateTrackerGuides();
+  }
+
+  function updateTrackerGuides() {
+    const tp = particles[trackedIndex];
+    const { amplitude } = currentParams();
+    $('equilibrium').setAttribute('x1', tp.x.toFixed(1));
+    $('equilibrium').setAttribute('x2', tp.x.toFixed(1));
+    $('particleArrow').setAttribute('x1', (tp.x - amplitude - 5).toFixed(1));
+    $('particleArrow').setAttribute('x2', (tp.x + amplitude + 5).toFixed(1));
+    $('tracked').setAttribute('cy', tp.y.toFixed(1));
+    $('trackedHalo').setAttribute('cy', tp.y.toFixed(1));
+  }
+
+  function pulseShape(age, duration) {
+    if (age <= 0 || age >= duration) return 0;
+    const phase = (Math.PI * age) / duration;
+    return Math.sin(2 * phase) * Math.sin(phase) ** 2;
+  }
+
+  function displacementAt(x) {
+    const p = currentParams();
+    if (waveMode === 'continuous') {
+      return p.amplitude * Math.sin(2 * Math.PI * p.frequency * time - p.k * (x - start));
+    }
+    // Single pulse travelling right from x = start at constant waveSpeed
+    const age = time - (x - start) / waveSpeed;
+    return p.amplitude * 1.45 * pulseShape(age, p.pulseDuration);
+  }
+
+  function getPulseEndTime() {
+    const { pulseDuration } = currentParams();
+    return (end - start) / waveSpeed + pulseDuration + 0.15;
+  }
+
+  function updateAudio() {
+    const p = currentParams();
+    const shouldHum = soundOn && playing && waveMode === 'continuous' && !document.hidden;
+    SoundFX.setContinuousTone(shouldHum, p.hz, p.gain);
+  }
+
+  function smoothEdgeOpacity(x, minX, maxX, fade) {
+    if (x <= minX || x >= maxX) return 0;
+    if (x < minX + fade) return (x - minX) / fade;
+    if (x > maxX - fade) return (maxX - x) / fade;
+    return 1;
+  }
+
+  function renderRegions() {
+    if (!showRegions) return;
+    const p = currentParams();
+    const halfW = p.waveLength / 2;
+
+    if (waveMode === 'continuous') {
+      const shift = (p.frequency * time * p.waveLength) % p.waveLength;
+      const bandWidth = Math.max(30, Math.min(48, p.waveLength * 0.25));
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
+        const cx = start - p.waveLength + shift + i * halfW;
+        if (cx >= start + 18 && cx <= end - 18) {
+          b.rect.setAttribute('x', (cx - bandWidth / 2).toFixed(1));
+          b.rect.setAttribute('width', bandWidth.toFixed(1));
+          b.rect.setAttribute('visibility', 'visible');
+        } else {
+          b.rect.setAttribute('visibility', 'hidden');
+        }
+      }
+
+      // Smoothly travelling non-jumping Compression & Rarefaction labels locked to real wave phase
+      const span = end - start;
+      const totalDist = p.frequency * time * p.waveLength;
+      const cycleN = Math.ceil(span / p.waveLength) + 1;
+      const cycleW = cycleN * p.waveLength;
+      const xComp = start + (totalDist % cycleW);
+      const sep = p.waveLength < 155 ? 1.5 * p.waveLength : 0.5 * p.waveLength;
+      let xRare = xComp - sep;
+      if (xRare < start) xRare += cycleW;
+
+      const opC = smoothEdgeOpacity(xComp, start + 55, end - 55, 70);
+      const opR = smoothEdgeOpacity(xRare, start + 55, end - 55, 70);
+      compLabel.setAttribute('x', xComp.toFixed(1));
+      compLabel.setAttribute('opacity', opC.toFixed(2));
+      rareLabel.setAttribute('x', xRare.toFixed(1));
+      rareLabel.setAttribute('opacity', opR.toFixed(2));
+    } else {
+      // Single pulse: exact max compression at age = 0.21T and max rarefaction at age = 0.50T
+      for (const b of bands) b.rect.setAttribute('visibility', 'hidden');
+      const pulseLen = p.pulseDuration * waveSpeed;
+      const frontX = start + time * waveSpeed;
+      const compX = frontX - 0.21 * pulseLen;
+      const rareX = frontX - 0.50 * pulseLen;
+      const bw = Math.max(26, Math.min(44, pulseLen * 0.22));
+
+      if (compX >= start + 15 && compX <= end - 15) {
+        bands[0].rect.setAttribute('x', (compX - bw / 2).toFixed(1));
+        bands[0].rect.setAttribute('width', bw.toFixed(1));
+        bands[0].rect.setAttribute('visibility', 'visible');
+      }
+      if (rareX >= start + 15 && rareX <= end - 15) {
+        bands[1].rect.setAttribute('x', (rareX - bw / 2).toFixed(1));
+        bands[1].rect.setAttribute('width', bw.toFixed(1));
+        bands[1].rect.setAttribute('visibility', 'visible');
+      }
+
+      const opC = smoothEdgeOpacity(compX, start + 40, end - 40, 45);
+      const opR = smoothEdgeOpacity(rareX, start + 40, end - 40, 45);
+      const minGap = langMode === 'bi' ? 118 : 74;
+      const midX = (compX + rareX) / 2;
+      const needSpread = (compX - rareX) < minGap;
+      const labelCompX = needSpread ? midX + minGap / 2 : compX;
+      const labelRareX = needSpread ? midX - minGap / 2 : rareX;
+      compLabel.setAttribute('x', labelCompX.toFixed(1));
+      compLabel.setAttribute('opacity', opC.toFixed(2));
+      rareLabel.setAttribute('x', labelRareX.toFixed(1));
+      rareLabel.setAttribute('opacity', opR.toFixed(2));
+    }
+  }
+
+  function render() {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (i === trackedIndex) continue;
+      p.dot.setAttribute('cx', (p.x + displacementAt(p.x)).toFixed(2));
+    }
+    const tp = particles[trackedIndex];
+    const trackedCx = tp.x + displacementAt(tp.x);
+    $('tracked').setAttribute('cx', trackedCx.toFixed(2));
+    $('trackedHalo').setAttribute('cx', trackedCx.toFixed(2));
+
+    // Speaker cone flex
+    const speakerDisp = displacementAt(start);
+    const edge = 90 + speakerDisp * 0.8;
+    $('cone').setAttribute('d', `M48 150 L${edge.toFixed(2)} 115 L${edge.toFixed(2)} 247 L48 212 Z`);
+
+    // Eardrum membrane flex
+    const earDisp = displacementAt(end);
+    const flexX = 1106 + earDisp * 0.9;
+    $('eardrum').setAttribute('d', `M1106 162 Q${flexX.toFixed(2)} 181 1106 200`);
+    const earActivity = Math.min(1, Math.abs(earDisp) / 8);
+    $('earPulse1').setAttribute('opacity', (earActivity * 0.85).toFixed(2));
+    $('earPulse2').setAttribute('opacity', (earActivity * 0.45).toFixed(2));
+
+    renderRegions();
+  }
+
+  function updateUI() {
+    const playBtn = $('play');
+    if (waveMode === 'continuous') {
+      playBtn.textContent = playing ? `Ⅱ ${t('Pause', '暂停')}` : `▶ ${t('Play', '播放')}`;
+      playBtn.setAttribute('aria-pressed', String(playing));
+    } else {
+      if (playing) playBtn.textContent = `Ⅱ ${t('Pause', '暂停')}`;
+      else if (pulseFinished) playBtn.textContent = `↻ ${t('Send again', '再发一次')}`;
+      else if (time > 0) playBtn.textContent = `▶ ${t('Resume', '继续')}`;
+      else playBtn.textContent = `▶ ${t('Send pulse', '发出脉冲')}`;
+      playBtn.setAttribute('aria-pressed', String(playing));
+    }
+
+    const regBtn = $('showRegions');
+    regBtn.setAttribute('aria-pressed', String(showRegions));
+    regBtn.textContent = showRegions ? t('Hide regions', '隐藏疏密') : t('Show regions', '显示疏密');
+
+    const sndBtn = $('airSound');
+    sndBtn.setAttribute('aria-pressed', String(soundOn));
+    sndBtn.textContent = soundOn ? `🔊 ${t('Sound on', '音效已开')}` : `🔇 ${t('Sound off', '开启音效')}`;
+
+    // SVG labels
+    $('svgSourceEn').style.display = langMode === 'zh' ? 'none' : '';
+    $('svgSourceZh').style.display = langMode === 'en' ? 'none' : '';
+    $('svgEarEn').style.display = langMode === 'zh' ? 'none' : '';
+    $('svgEarZh').style.display = langMode === 'en' ? 'none' : '';
+    $('svgAirLabel').textContent = t('Air particles', '空气粒子');
+    $('svgEardrumLabel').textContent = t('Eardrum', '鼓膜');
+    $('svgDirectionLabel').textContent = t('Direction of wave travel', '波的传播方向');
+    $('svgLegendLabel').textContent = t(
+      'Track the orange particle — click any dot to switch',
+      '观察橙色粒子（点击任意粒子可切换追踪）'
+    );
+    compLabel.textContent = t('Compression', '密集');
+    rareLabel.textContent = t('Rarefaction', '稀疏');
+
+    // Contextual insight banner
+    const loudDesc = {
+      soft:   t('Soft: small vibration, less energy', '轻声：振幅小，能量较弱'),
+      normal: t('Normal loudness: medium vibration', '中等响度：中等振幅'),
+      loud:   t('Loud: big vibration, more energy!', '响亮：振幅更大，能量更强！')
+    }[loudness];
+    const pitchDesc = {
+      low:    t('Low pitch: slower vibration, longer wavelength', '低音：振动较慢，波长较长'),
+      medium: t('Medium pitch: steady frequency', '中音：中等频率与波长'),
+      high:   t('High pitch: faster vibration, shorter wavelength!', '高音：振动更快，波长更短！')
+    }[pitch];
+    $('airInsight').textContent = `${loudDesc}  ·  ${pitchDesc}`;
+  }
+
+  function startPulse() {
+    time = 0;
+    pulseFinished = false;
+    earChimePlayed = false;
+    playing = true;
+    if (soundOn) SoundFX.playPulseTap(currentParams().pulseVol);
+    updateUI();
+    render();
+  }
+
+  function loop(now) {
+    if (lastFrame === null) lastFrame = now;
+    const dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+
+    if (playing) {
+      const prevTime = time;
+      time += dt * playbackSpeed;
+
+      if (waveMode === 'pulse') {
+        const arrivalAtEar = (end - start) / waveSpeed;
+        if (soundOn && !earChimePlayed && prevTime < arrivalAtEar && time >= arrivalAtEar) {
+          earChimePlayed = true;
+          const p = currentParams();
+          SoundFX.playChime(p.hz, 0.22, p.pulseVol * 0.9, 'sine');
+        }
+        const endT = getPulseEndTime();
+        if (time >= endT) {
+          time = endT;
+          playing = false;
+          pulseFinished = true;
+          updateUI();
+        }
+      }
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // Click/Tap any particle to track it
+  $('particleHitZone').addEventListener('pointerdown', event => {
+    const svg = $('diagram');
+    const pt = svg.createSVGPoint();
+    pt.x = event.clientX;
+    pt.y = event.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const svgPt = pt.matrixTransform(ctm.inverse());
+
+    let bestIdx = trackedIndex;
+    let bestDist = Infinity;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const cx = p.x + displacementAt(p.x);
+      const d = Math.hypot(cx - svgPt.x, p.y - svgPt.y);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    if (bestDist <= 32 && bestIdx !== trackedIndex) {
+      particles[trackedIndex].dot.setAttribute('visibility', 'visible');
+      trackedIndex = bestIdx;
+      particles[trackedIndex].dot.setAttribute('visibility', 'hidden');
+      updateTrackerGuides();
+      render();
+    }
+  });
+
+  $('play').addEventListener('click', () => {
+    if (waveMode === 'pulse' && (pulseFinished || time === 0)) {
+      startPulse();
+    } else {
+      playing = !playing;
+      updateUI();
+    }
+    updateAudio();
+  });
+
+  $('reset').addEventListener('click', () => {
+    time = 0;
+    playbackSpeed = 1;
+    loudness = 'normal';
+    pitch = 'medium';
+    pulseFinished = false;
+    earChimePlayed = false;
+    playing = true;
+    document.querySelectorAll('[data-speed]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === 1)));
+    document.querySelectorAll('[data-loudness]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.loudness === 'normal')));
+    document.querySelectorAll('[data-pitch]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pitch === 'medium')));
+    updateTrackerGuides();
+    if (waveMode === 'pulse' && soundOn) SoundFX.playPulseTap(currentParams().pulseVol);
+    updateUI();
+    updateAudio();
+    render();
+  });
+
+  document.querySelectorAll('[data-wave-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.waveMode;
+      if (next === waveMode) return;
+      waveMode = next;
+      document.querySelectorAll('[data-wave-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      if (waveMode === 'pulse') {
+        SoundFX.setContinuousTone(false, 330, 0);
+        startPulse();
+      } else {
+        time = 0;
+        pulseFinished = false;
+        playing = true;
+        updateUI();
+        updateAudio();
+        render();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-speed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playbackSpeed = Number(btn.dataset.speed);
+      document.querySelectorAll('[data-speed]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  document.querySelectorAll('[data-loudness]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      loudness = btn.dataset.loudness;
+      document.querySelectorAll('[data-loudness]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      updateTrackerGuides();
+      updateUI();
+      updateAudio();
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-pitch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pitch = btn.dataset.pitch;
+      document.querySelectorAll('[data-pitch]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      updateUI();
+      updateAudio();
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-layout]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      layoutMode = btn.dataset.layout;
+      document.querySelectorAll('[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      applyParticleLayout();
+      render();
+    });
+  });
+
+  $('showRegions').addEventListener('click', () => {
+    showRegions = !showRegions;
+    regionsGroup.style.display = showRegions ? '' : 'none';
+    regionLabelsGroup.style.display = showRegions ? '' : 'none';
+    updateUI();
+    render();
+  });
+
+  $('airSound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    updateUI();
+    updateAudio();
+    if (soundOn && waveMode === 'pulse' && !playing) {
+      SoundFX.playChime(currentParams().hz, 0.16, 0.10, 'sine');
+    }
+  });
+
+  setupFullscreen(airSection, $('full'), $('fullText'));
+  langListeners.push(() => { updateUI(); render(); });
+  document.addEventListener('visibilitychange', () => {
+    lastFrame = null;
+    updateAudio();
+  });
+
+  airApi = {
+    togglePlay() {
+      $('play').click();
+    }
+  };
+
+  applyParticleLayout();
+  updateUI();
+  render();
+  requestAnimationFrame(loop);
+})();
+
+/* ==================== SECTION 2: VIBRATION ACROSS MATERIALS ==================== */
+const vibSection = document.getElementById('vibration-explorer');
+let vibApi = null;
+
+(() => {
+  const playBtn = document.getElementById('vibration-play');
+  const stepBackBtn = document.getElementById('vibration-step-back');
+  const stepBtn = document.getElementById('vibration-step');
+  const slowBtn = document.getElementById('vibration-slow');
+  const resetBtn = document.getElementById('vibration-reset');
+  const vacuumToggleBtn = document.getElementById('vibration-vacuum-toggle');
+  const soundBtn = document.getElementById('vibration-sound');
+  const fullBtn = document.getElementById('vibration-full');
   const fullText = document.getElementById('vibration-full-text');
-  const status = document.getElementById('vibration-status');
+  const scrubber = document.getElementById('vibration-scrubber');
+  const timeReadout = document.getElementById('vibration-time');
+  const marksWrap = document.getElementById('vibration-marks');
+  const statusEl = document.getElementById('vibration-status');
+  const vacuumMedium = document.getElementById('vacuum-medium');
+  const vacuumLaneEl = document.getElementById('vacuum-lane');
+  const vacuumStatus = document.getElementById('vacuum-status');
+
   const pulseDuration = 1.85;
-  const stepSize = 0.34;
+  const stepSize = 0.28;
+
   const materials = [
-    { id: 'solid', arrivalTime: 2.8, spacing: 23, maxColumns: 41, rows: 3, rgb: '34, 91, 165', announcement: 'The vibration in steel arrives first. 钢中的振动最先到达。' },
-    { id: 'liquid', arrivalTime: 4.55, spacing: 25, maxColumns: 37, rows: 3, rgb: '5, 115, 105', announcement: 'The vibration in water arrives second. 水中的振动第二个到达。' },
-    { id: 'gas', arrivalTime: 7.05, spacing: 64, maxColumns: 15, rows: 2, rgb: '114, 69, 173', announcement: 'The vibration in air arrives third. 空气中的振动第三个到达。' }
+    {
+      id: 'solid', arrivalTime: 2.8, spacing: 22, maxColumns: 41, rows: 3,
+      rgb: '34, 91, 165', chimeHz: 880, chimeType: 'triangle',
+      labelEn: '1st Steel', labelZh: '1 钢',
+      announcement: 'The vibration in steel arrives first. 钢中的振动最先到达。'
+    },
+    {
+      id: 'liquid', arrivalTime: 4.55, spacing: 27, maxColumns: 33, rows: 3,
+      rgb: '5, 115, 105', chimeHz: 587.3, chimeType: 'sine',
+      labelEn: '2nd Water', labelZh: '2 水',
+      announcement: 'The vibration in water arrives second. 水中的振动第二个到达。'
+    },
+    {
+      id: 'gas', arrivalTime: 7.05, spacing: 64, maxColumns: 15, rows: 2,
+      rgb: '114, 69, 173', chimeHz: 392, chimeType: 'sine',
+      labelEn: '3rd Air', labelZh: '3 空气',
+      announcement: 'The vibration in air arrives third. 空气中的振动第三个到达。'
+    },
+    {
+      id: 'vacuum', arrivalTime: Infinity, spacing: 0, maxColumns: 0, rows: 0,
+      rgb: '82, 96, 113', chimeHz: 0, chimeType: 'sine',
+      labelEn: '', labelZh: '',
+      announcement: 'No particles in a vacuum — sound cannot travel. 真空中没有粒子，声音无法传播。'
+    }
   ];
+
   const lanes = materials.map(material => {
     const canvas = document.getElementById(`vibration-${material.id}`);
     return {
-      ...material, canvas, context: canvas.getContext('2d'),
+      ...material,
+      canvas,
+      context: canvas.getContext('2d'),
       arrival: canvas.parentElement.querySelector('.arrival'),
-      width: 0, height: 0, particles: []
+      width: 0,
+      height: 0,
+      particles: [],
+      trackedIndex: -1
     };
   });
-  const endTime = lanes.at(-1).arrivalTime + pulseDuration;
+
+  const endTime = 7.05 + pulseDuration; // 8.9s
+  scrubber.max = endTime.toFixed(2);
+
   let time = 0;
   let playing = false;
   let slowMotion = false;
+  let soundOn = false;
+  let showVacuum = true;
   let frame = 0;
   let lastTick = null;
 
@@ -309,9 +1748,24 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
     return `rgba(${lane.rgb}, ${alpha})`;
   }
 
+  function renderTimelineMarks() {
+    marksWrap.innerHTML = '';
+    for (const lane of lanes) {
+      if (!Number.isFinite(lane.arrivalTime)) continue;
+      const pct = (lane.arrivalTime / endTime) * 100;
+      const mark = document.createElement('span');
+      mark.className = 'scrubber-mark';
+      mark.style.left = `${pct.toFixed(1)}%`;
+      mark.style.color = `rgb(${lane.rgb})`;
+      mark.textContent = langMode === 'en' ? lane.labelEn : (langMode === 'zh' ? lane.labelZh : `${lane.labelEn}`);
+      marksWrap.appendChild(mark);
+    }
+  }
+
   function resize(lane) {
     const { canvas, context } = lane;
     const { width, height } = canvas.getBoundingClientRect();
+    if (width < 2 || height < 2) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
@@ -321,32 +1775,81 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
     lane.start = width < 360 ? 15 : 21;
     lane.finish = width - (width < 360 ? 31 : 38);
     lane.length = Math.max(1, lane.finish - lane.start);
+
+    if (lane.id === 'vacuum') {
+      lane.particles = [];
+      draw(lane);
+      return;
+    }
+
+    const prevTrackedRelX = (lane.trackedIndex >= 0 && lane.particles[lane.trackedIndex])
+      ? lane.particles[lane.trackedIndex].relX : 0.5;
+    const prevTrackedRelY = (lane.trackedIndex >= 0 && lane.particles[lane.trackedIndex])
+      ? lane.particles[lane.trackedIndex].relY : 0.5;
+
     const requestedColumns = Math.round(lane.length / lane.spacing);
     const columns = Math.min(lane.maxColumns, Math.max(5, requestedColumns | 1));
-    const pitch = lane.length * 0.92 / (columns - 1);
-    lane.radius = Math.min(5.2, pitch * 0.22);
-    lane.amplitude = Math.min(21, lane.length * pulseDuration / (4 * Math.PI * lane.arrivalTime));
+    const pitch = (lane.length * 0.92) / (columns - 1);
+    lane.radius = Math.min(5.0, pitch * 0.22);
+    lane.amplitude = Math.min(20, (lane.length * pulseDuration) / (4 * Math.PI * lane.arrivalTime));
     lane.particles = [];
+
     for (let row = 0; row < lane.rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
-        const tracked = row === Math.floor(lane.rows / 2) && column === Math.floor(columns / 2);
-        const irregularity = lane.id === 'solid' || tracked ? 0 : Math.sin(column * 2.31 + row * 1.9);
-        const spread = lane.id === 'gas' ? 0.28 : 0.17;
+        const isDefaultCenter = row === Math.floor(lane.rows / 2) && column === Math.floor(columns / 2);
+        const hash1 = Math.sin(column * 2.73 + row * 4.19);
+        const hash2 = Math.cos(column * 3.91 + row * 2.13);
+
+        let px;
+        let py;
+        if (lane.id === 'solid') {
+          // Neat crystal lattice
+          px = lane.length * 0.04 + pitch * column;
+          py = height / 2 + (row - (lane.rows - 1) / 2) * height * 0.22;
+        } else if (lane.id === 'liquid') {
+          // Close together but clearly disorganized & staggered (distinct from solid)
+          const rowStagger = (row % 2 === 1 && !isDefaultCenter) ? pitch * 0.42 : 0;
+          const base = lane.length * 0.04 + pitch * column + rowStagger;
+          const jx = isDefaultCenter ? 0 : pitch * 0.25 * hash1;
+          const jy = isDefaultCenter ? 0 : height * 0.11 * hash2;
+          px = isDefaultCenter ? lane.length / 2 : Math.max(8, Math.min(lane.length - 8, base + jx));
+          py = height / 2 + (row - (lane.rows - 1) / 2) * height * 0.23 + jy;
+          py = Math.max(10, Math.min(height - 10, py));
+        } else {
+          // Gas: far apart, irregular
+          const rowStagger = (row % 2 === 1 && !isDefaultCenter) ? pitch * 0.35 : 0;
+          const base = lane.length * 0.04 + pitch * column + rowStagger;
+          const jx = isDefaultCenter ? 0 : pitch * 0.16 * hash1;
+          const jy = isDefaultCenter ? 0 : height * 0.12 * hash2;
+          px = isDefaultCenter ? lane.length / 2 : Math.max(10, Math.min(lane.length - 10, base + jx));
+          py = height / 2 + (row - (lane.rows - 1) / 2) * height * 0.30 + jy;
+          py = Math.max(11, Math.min(height - 11, py));
+        }
+
         lane.particles.push({
-          x: tracked ? lane.length / 2 : lane.length * 0.04 + pitch * column + pitch * 0.1 * irregularity,
-          y: height / 2 + (row - (lane.rows - 1) / 2) * height * spread + irregularity * 4,
-          tracked
+          x: px,
+          y: py,
+          relX: px / lane.length,
+          relY: py / height
         });
       }
     }
+
+    // Restore closest particle to previous tracked relative position
+    let bestIdx = 0;
+    let bestD = Infinity;
+    lane.particles.forEach((p, idx) => {
+      const d = Math.hypot(p.relX - prevTrackedRelX, (p.relY - prevTrackedRelY) * 0.5);
+      if (d < bestD) { bestD = d; bestIdx = idx; }
+    });
+    lane.trackedIndex = bestIdx;
     lane.columns = columns;
     draw(lane);
   }
 
-  // A point responds to the same short pulse after the travel time to that point.
   function pulse(age) {
     if (age <= 0 || age >= pulseDuration) return 0;
-    const phase = Math.PI * age / pulseDuration;
+    const phase = (Math.PI * age) / pulseDuration;
     return Math.sin(2 * phase) * Math.sin(phase) ** 2;
   }
 
@@ -359,9 +1862,35 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
 
   function draw(lane) {
     const { context, width, height, start, finish, length } = lane;
-    const front = start + time / lane.arrivalTime * length;
-    const tail = front - pulseDuration / lane.arrivalTime * length;
+    if (!width || !height) return;
     context.clearRect(0, 0, width, height);
+
+    if (lane.id === 'vacuum') {
+      // Subtle empty-space label in the middle
+      context.save();
+      context.fillStyle = time > 0 ? 'rgba(71, 85, 105, 0.72)' : 'rgba(71, 85, 105, 0.48)';
+      context.font = `600 ${Math.max(12, Math.min(15, width * 0.016))}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      const emptyMsg = time > 0.35
+        ? t('No particles — vibration cannot travel', '没有粒子 — 振动无法向前传递')
+        : t('Empty space (no particles)', '真空环境（无粒子）');
+      context.fillText(emptyMsg, start + length / 2, height / 2);
+      context.restore();
+
+      // Left sound source piston STILL vibrates!
+      const piston = start - 6 + 7 * pulse(time);
+      context.fillStyle = color(lane, 0.9);
+      context.fillRect(piston, height * 0.21, 3, height * 0.58);
+      // Finish line stays dim
+      context.fillStyle = color(lane, 0.30);
+      context.fillRect(finish, height * 0.15, 1, height * 0.70);
+      return;
+    }
+
+    const front = start + (time / lane.arrivalTime) * length;
+    const tail = front - (pulseDuration / lane.arrivalTime) * length;
+
     context.save();
     context.beginPath();
     context.rect(start, 0, length, height);
@@ -378,61 +1907,100 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
       context.fillRect(front - 2, 0, 2, height);
     }
 
-    const xFor = point => start + point.x + lane.amplitude * pulse(time - point.x / length * lane.arrivalTime);
-    const tracked = lane.particles.find(point => point.tracked);
-    const anchor = start + tracked.x;
-    context.strokeStyle = '#b06b1d';
-    context.setLineDash([3, 4]);
-    context.beginPath();
-    context.moveTo(anchor, 6);
-    context.lineTo(anchor, height - 6);
-    context.stroke();
-    context.setLineDash([]);
+    const xFor = point => start + point.x + lane.amplitude * pulse(time - (point.x / length) * lane.arrivalTime);
+    const tracked = lane.particles[lane.trackedIndex] || lane.particles[0];
 
+    if (tracked) {
+      const anchor = start + tracked.x;
+      context.strokeStyle = '#b06b1d';
+      context.setLineDash([3, 4]);
+      context.beginPath();
+      context.moveTo(anchor, 5);
+      context.lineTo(anchor, height - 5);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    // Solid crystal lattice bonds (horizontal & vertical)
     if (lane.id === 'solid') {
-      context.strokeStyle = color(lane, 0.24);
+      context.strokeStyle = color(lane, 0.22);
+      context.lineWidth = 1;
       context.beginPath();
       lane.particles.forEach((point, index) => {
         if (index % lane.columns === 0) context.moveTo(xFor(point), point.y);
         else context.lineTo(xFor(point), point.y);
       });
+      // Vertical bonds between rows
+      for (let col = 0; col < lane.columns; col++) {
+        for (let row = 0; row < lane.rows - 1; row++) {
+          const p1 = lane.particles[row * lane.columns + col];
+          const p2 = lane.particles[(row + 1) * lane.columns + col];
+          if (p1 && p2) {
+            context.moveTo(xFor(p1), p1.y);
+            context.lineTo(xFor(p2), p2.y);
+          }
+        }
+      }
       context.stroke();
     }
-    for (const point of lane.particles) {
-      if (!point.tracked) circle(context, xFor(point), point.y, lane.radius, color(lane, 0.83));
+
+    for (let i = 0; i < lane.particles.length; i++) {
+      if (i === lane.trackedIndex) continue;
+      const point = lane.particles[i];
+      circle(context, xFor(point), point.y, lane.radius, color(lane, 0.84));
     }
-    const x = xFor(tracked);
-    const trackedRadius = lane.radius + 2.7;
-    circle(context, x, tracked.y, trackedRadius + 2, '#fff');
-    circle(context, x, tracked.y, trackedRadius, '#9b5109');
-    circle(context, x, tracked.y, trackedRadius - 1.3, '#ed9e2d');
+
+    if (tracked) {
+      const tx = xFor(tracked);
+      const trackedRadius = lane.radius + 2.6;
+      circle(context, tx, tracked.y, trackedRadius + 2, '#fff');
+      circle(context, tx, tracked.y, trackedRadius, '#9b5109');
+      circle(context, tx, tracked.y, trackedRadius - 1.3, '#ed9e2d');
+    }
     context.restore();
 
     const piston = start - 6 + 7 * pulse(time);
-    context.fillStyle = color(lane, 0.88);
+    context.fillStyle = color(lane, 0.9);
     context.fillRect(piston, height * 0.21, 3, height * 0.58);
     context.fillStyle = color(lane, time >= lane.arrivalTime ? 0.95 : 0.38);
     context.fillRect(finish, height * 0.13, time >= lane.arrivalTime ? 2 : 1, height * 0.74);
   }
 
-  function render() {
+  function render(prevTime = time, triggerAudio = false) {
     const arrivals = [];
     for (const lane of lanes) {
+      if (lane.id === 'vacuum') {
+        if (showVacuum) {
+          vacuumStatus.hidden = time < 2.2;
+          if (lane.width) draw(lane);
+        }
+        continue;
+      }
       const arrived = time >= lane.arrivalTime;
       if (lane.arrival.hidden && arrived) arrivals.push(lane.announcement);
+      if (triggerAudio && soundOn && prevTime < lane.arrivalTime && time >= lane.arrivalTime) {
+        SoundFX.playChime(lane.chimeHz, 0.30, 0.17, lane.chimeType);
+      }
       lane.arrival.hidden = !arrived;
       if (lane.width) draw(lane);
     }
-    if (arrivals.length) status.textContent = arrivals.join(' ');
+    if (arrivals.length) statusEl.textContent = arrivals.join(' ');
+    scrubber.value = time.toFixed(2);
+    timeReadout.textContent = `${time.toFixed(1)} s`;
   }
 
   function updateControls() {
-    if (playing) play.textContent = 'Ⅱ Pause 暂停';
-    else if (time === 0) play.textContent = '▶ Send a pulse 发出振动';
-    else if (time >= endTime) play.textContent = '↻ Replay 重播';
-    else play.textContent = '▶ Resume 继续';
-    step.disabled = time >= endTime;
-    reset.disabled = time === 0 && !playing;
+    if (playing) playBtn.textContent = `Ⅱ ${t('Pause', '暂停')}`;
+    else if (time === 0) playBtn.textContent = `▶ ${t('Send a pulse', '发出振动')}`;
+    else if (time >= endTime) playBtn.textContent = `↻ ${t('Replay', '重播')}`;
+    else playBtn.textContent = `▶ ${t('Resume', '继续')}`;
+
+    stepBackBtn.disabled = time <= 0;
+    stepBtn.disabled = time >= endTime;
+    resetBtn.disabled = time === 0 && !playing;
+
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = soundOn ? `🔊 ${t('Sound on', '音效已开')}` : `🔇 ${t('Sound off', '开启音效')}`;
   }
 
   function stop() {
@@ -444,9 +2012,10 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
   function tick(now) {
     const elapsed = lastTick === null ? 0 : Math.min((now - lastTick) / 1000, 0.05);
     lastTick = now;
+    const prev = time;
     time = Math.min(endTime, time + elapsed * (slowMotion ? 0.45 : 1));
-    render();
-    if (time === endTime) {
+    render(prev, true);
+    if (time >= endTime) {
       stop();
       updateControls();
     } else {
@@ -454,47 +2023,155 @@ document.addEventListener('visibilitychange',()=>{last=null;});render();requestA
     }
   }
 
-  play.addEventListener('click', () => {
-    if (playing) stop();
-    else {
-      if (time === endTime) {
-        time = 0;
-        status.textContent = '';
-        render();
+  // Click any particle inside Solid / Liquid / Gas lanes to track it
+  for (const lane of lanes) {
+    if (lane.id === 'vacuum') continue;
+    lane.canvas.addEventListener('pointerdown', event => {
+      const rect = lane.canvas.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const clickY = event.clientY - rect.top;
+      let bestIdx = lane.trackedIndex;
+      let bestDist = Infinity;
+      for (let i = 0; i < lane.particles.length; i++) {
+        const p = lane.particles[i];
+        const px = lane.start + p.x + lane.amplitude * pulse(time - (p.x / lane.length) * lane.arrivalTime);
+        const d = Math.hypot(px - clickX, p.y - clickY);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
       }
+      if (bestDist <= 28) {
+        lane.trackedIndex = bestIdx;
+        draw(lane);
+      }
+    });
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) {
+      stop();
+    } else {
+      if (time >= endTime) {
+        time = 0;
+        statusEl.textContent = '';
+        render(0, false);
+      }
+      if (time === 0 && soundOn) SoundFX.playPulseTap(0.14);
       playing = true;
+      lastTick = null;
       frame = requestAnimationFrame(tick);
     }
     updateControls();
   });
 
-  step.addEventListener('click', () => {
+  stepBtn.addEventListener('click', () => {
     stop();
+    const prev = time;
     time = Math.min(endTime, time + stepSize);
-    render();
+    render(prev, true);
     updateControls();
   });
 
-  slow.addEventListener('click', () => {
-    slowMotion = !slowMotion;
-    slow.setAttribute('aria-pressed', String(slowMotion));
+  stepBackBtn.addEventListener('click', () => {
+    stop();
+    const prev = time;
+    time = Math.max(0, time - stepSize);
+    render(prev, false);
+    updateControls();
   });
 
-  reset.addEventListener('click', () => {
+  slowBtn.addEventListener('click', () => {
+    slowMotion = !slowMotion;
+    slowBtn.setAttribute('aria-pressed', String(slowMotion));
+  });
+
+  resetBtn.addEventListener('click', () => {
     stop();
     time = 0;
-    status.textContent = '';
-    render();
+    statusEl.textContent = '';
+    render(0, false);
     updateControls();
   });
 
-  setupFullscreen(app, full, fullText);
+  scrubber.addEventListener('input', () => {
+    stop();
+    const prev = time;
+    time = Number(scrubber.value);
+    render(prev, false);
+    updateControls();
+  });
+
+  vacuumToggleBtn.addEventListener('click', () => {
+    showVacuum = !showVacuum;
+    vacuumToggleBtn.setAttribute('aria-pressed', String(showVacuum));
+    vacuumMedium.classList.toggle('is-hidden', !showVacuum);
+    vacuumLaneEl.classList.toggle('is-hidden', !showVacuum);
+    if (showVacuum) {
+      const vac = lanes.find(l => l.id === 'vacuum');
+      requestAnimationFrame(() => resize(vac));
+    }
+  });
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    updateControls();
+    if (soundOn) SoundFX.playChime(660, 0.16, 0.10, 'triangle');
+  });
+
+  setupFullscreen(vibSection, fullBtn, fullText);
+  langListeners.push(() => {
+    updateControls();
+    renderTimelineMarks();
+    lanes.forEach(draw);
+  });
   document.addEventListener('visibilitychange', () => { lastTick = null; });
 
   const observer = new ResizeObserver(() => lanes.forEach(resize));
   for (const lane of lanes) observer.observe(lane.canvas);
+
+  vibApi = {
+    togglePlay() { playBtn.click(); },
+    stepForward() { if (!stepBtn.disabled) stepBtn.click(); },
+    stepBackward() { if (!stepBackBtn.disabled) stepBackBtn.click(); }
+  };
+
+  renderTimelineMarks();
+  updateControls();
   lanes.forEach(resize);
+  render(0, false);
 })();
+
+/* ==================== UNIFIED KEYBOARD SHORTCUTS ==================== */
+document.addEventListener('keydown', event => {
+  const tag = event.target && event.target.tagName;
+  if (tag === 'INPUT' || tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return;
+
+  const activeFull = fullscreenElement() || document.querySelector('.full-fallback');
+  let targetSection = activeFull;
+  if (!targetSection) {
+    const airRect = airSection.getBoundingClientRect();
+    const vibRect = vibSection.getBoundingClientRect();
+    const airVis = Math.max(0, Math.min(airRect.bottom, innerHeight) - Math.max(airRect.top, 0));
+    const vibVis = Math.max(0, Math.min(vibRect.bottom, innerHeight) - Math.max(vibRect.top, 0));
+    targetSection = vibVis > airVis ? vibSection : airSection;
+  }
+
+  if (event.code === 'Space') {
+    event.preventDefault();
+    if (targetSection === airSection && airApi) airApi.togglePlay();
+    else if (targetSection === vibSection && vibApi) vibApi.togglePlay();
+  } else if (targetSection === vibSection && vibApi) {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      vibApi.stepForward();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      vibApi.stepBackward();
+    }
+  }
+});
 })();
 </script>
-</body></html>
+</body>
+</html>

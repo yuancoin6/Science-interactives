@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/init.css" />
+    <script src="./js/const.js"></script>
+    <title>鸟喙取食 PK 游戏 · Bird Beak Challenge</title>
+    <style>
+      @font-face {
+        font-family: "lanting";
+        src: url("./font/lanting.ttf") format("truetype");
+      }
+      * {
+        font-family: "lanting", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .main {
+        font-family: "lanting", "PingFang SC", "Microsoft YaHei", sans-serif;
+        position: absolute;
+        width: 1920px; /* 设计稿宽度 */
+        height: 1080px; /* 设计稿高度 (16:9) */
+        top: 50%;
+        left: 50%;
+        display: none;
+        transform-origin: 0 0;
+        background: url("./img/bg.png") no-repeat;
+        background-size: cover;
+      }
+      .container {
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+      .top {
+        /* display: flex; */
+        opacity: 0;
+        padding: 0 70px 0 70px;
+        height: 110px;
+      }
+      .row_1 {
+        position: absolute;
+        background: url("./img/pk-icon.png") no-repeat;
+        background-size: contain;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 180px;
+        height: 180px;
+      }
+      .row_3 {
+        flex: 1;
+        position: relative;
+      }
+      .line {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        height: 3px;
+      }
+      .alignCenter {
+        position: absolute;
+        top: 50%;
+        width: 92px;
+        transform: translateY(-50%);
+      }
+      .sl1 {
+        left: 15%;
+      }
+      .sl2 {
+        left: 35%;
+      }
+      .sl3 {
+        left: 55%;
+      }
+      .sl4 {
+        left: 75%;
+      }
+      .sl5 {
+        left: 95%;
+      }
+      .sr1 {
+        right: 15%;
+      }
+      .sr2 {
+        right: 35%;
+      }
+      .sr3 {
+        right: 55%;
+      }
+      .sr4 {
+        right: 75%;
+      }
+      .sr5 {
+        right: 95%;
+      }
+      .right_f {
+        right: 0;
+      }
+      .content {
+        display: flex;
+        height: calc(100% - 160px);
+      }
+      .left,
+      .right {
+        width: 50%;
+        height: 100%;
+        /* background: url("./img/q_bg.png") no-repeat;
+        background-size: contain;
+        background-position: center; */
+      }
+      .doing_div {
+        width: 763px;
+        height: 853px;
+        background: url("./img/q_bg.png") no-repeat;
+        background-size: contain;
+        background-position: center;
+        position: relative;
+        margin: 50px auto;
+      }
+      .timu_img {
+        position: absolute;
+        top: 60px;
+        left: 155px;
+        right: 80px;
+        height: 296px;
+      }
+      .timu_img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .ask_text {
+        position: absolute;
+        top: 365px;
+        left: 30px;
+        right: 30px;
+        height: 157px;
+        padding: 14px 26px;
+        display: grid;
+        align-content: center;
+        gap: 5px;
+        background: url("./img/askbg.png") center / 100% 100% no-repeat;
+        color: #20271d;
+        line-height: 1.25;
+        font-size: 26px;
+      }
+      .ask_text [lang="en"] {
+        font-size: 23px;
+      }
+      .asw_text {
+        font-size: 32px;
+        text-align: center;
+        padding: 0;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        position: absolute;
+        bottom: 150px;
+        color: rgba(66, 66, 66, 1);
+      }
+
+      .asw_inner {
+        display: flex;
+        justify-content: space-between;
+      }
+      .asw_btn {
+        cursor: pointer;
+        background: url("./img/nomal.png") center / 100% 100% no-repeat;
+        width: 320px;
+        height: 84px;
+        padding: 0 83px 0 12px;
+        color: #20271d;
+        text-align: left;
+        font-size: 23px;
+        line-height: 1.16;
+        position: relative;
+        border: 2px solid transparent;
+      }
+      .asw_btn [lang="en"] {
+        display: block;
+        margin-top: 3px;
+        font-size: 20px;
+      }
+      .asw_btn > img {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        object-fit: contain;
+        width: 32px;
+        height: 32px;
+      }
+      .asw_btn > .aimg1 {
+        right: 5px;
+        width: 76px;
+        height: 72px;
+      }
+      .ask_submit {
+        position: absolute;
+        bottom: 69px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .ask_submit button {
+        width: 172px;
+        height: 62px;
+        border: 0;
+        border-radius: 12px;
+        background: #165ea2;
+        color: #fff;
+        font-size: 26px;
+        line-height: 1.08;
+        cursor: pointer;
+      }
+      .ask_submit [lang="en"] {
+        display: block;
+        margin-top: 2px;
+        font-size: 20px;
+      }
+      .ask_submit button:disabled {
+        opacity: 0.68;
+        cursor: default;
+      }
+      .ask_index {
+        position: absolute;
+        left: -60px;
+        top: 51px;
+        z-index: 9;
+        width: 223px;
+        height: 96px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 1px;
+        background: url("./img/timu.png") center / 100% 100% no-repeat;
+        color: #102d47;
+        font-size: 29px;
+        line-height: 1.15;
+      }
+      .ask_index [lang="en"] {
+        font-size: 21px;
+        font-weight: 650;
+      }
+      .ok {
+        background-image: url("./img/ok.png");
+        color: #15291c;
+      }
+      .select {
+        border-color: #165ea2;
+        border-radius: 8px;
+        color: #124882;
+      }
+      .err {
+        background-image: url("./img/no.png");
+        color: #481a1a;
+      }
+      @keyframes xuanzhuan360 {
+        from {
+          rotate: 0deg;
+        }
+        to {
+          rotate: 360deg;
+        }
+      }
+      #poin1 {
+        width: 9px;
+        height: 9px;
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #poin2 {
+        width: 9px;
+        height: 9px;
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .backbtn {
+        position: absolute;
+        bottom: 43px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 190px;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        text-align: center;
+        font-size: 23px;
+        line-height: 1.15;
+        cursor: pointer;
+      }
+      .backbtn img {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 6px;
+      }
+      .backbtn [lang="en"] {
+        display: block;
+        font-size: 20px;
+      }
+      .l_modal p,
+      .r_modal p {
+        padding: 22px 28px;
+        border-radius: 18px;
+        background: rgba(20, 35, 24, 0.9);
+        text-align: center;
+      }
+      .l_modal [lang="en"],
+      .r_modal [lang="en"] {
+        display: block;
+        margin-top: 10px;
+        font-size: 36px;
+      }
+      .nei {
+        width: 25px;
+        height: 25px;
+        object-fit: cover;
+      }
+      @media screen and (min-width: 1000px) {
+      }
+      @media screen and (min-width: 1920px) {
+      }
+      @media screen and (max-height: 960px) {
+      }
+
+      .circle_process {
+        position: absolute;
+        top: 40px;
+        z-index: 9;
+        right: 60px;
+        width: 60px;
+        height: 60px;
+        background: rgb(255, 255, 255);
+        border-radius: 40px;
+      }
+      .circle_process .wrapper {
+        width: 30px;
+        height: 60px;
+        position: absolute;
+        top: 0;
+        overflow: hidden;
+      }
+      .circle_process .righty {
+        right: 0;
+      }
+      .circle_process .lefty {
+        left: 0;
+      }
+      .circle_process .circley {
+        width: 60px;
+        height: 60px;
+        border: 4px solid transparent;
+        border-radius: 50%;
+        box-sizing: border-box;
+        position: absolute;
+        top: 0;
+        transform: rotate(-135deg);
+      }
+      .circle_process .rightcircle {
+        border-top: 4px solid rgba(148, 185, 91, 1);
+        border-right: 4px solid rgba(148, 185, 91, 1);
+
+        right: 0;
+        /* animation: circle_right 15s linear infinite; */
+      }
+      .circle_process .leftcircle {
+        border-bottom: 4px solid rgba(148, 185, 91, 1);
+        border-left: 4px solid rgba(148, 185, 91, 1);
+        left: 0;
+        /* animation: circle_left 15s linear infinite; */
+      }
+      @-webkit-keyframes circle_right {
+        0% {
+          -webkit-transform: rotate(-135deg);
+        }
+        50%,
+        100% {
+          -webkit-transform: rotate(45deg);
+        }
+      }
+      @-webkit-keyframes circle_left {
+        0%,
+        50% {
+          -webkit-transform: rotate(-135deg);
+        }
+        100% {
+          -webkit-transform: rotate(45deg);
+        }
+      }
+      #time1,
+      #time2 {
+        position: absolute;
+        color: #000;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: 500;
+        font-size: 32px;
+        color: rgba(65, 146, 225, 1);
+      }
+      .fga_center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .r_modal,
+      .l_modal {
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 50%;
+        height: 100%;
+        font-weight: 400;
+        font-size: 48px;
+        color: #ffffff;
+        position: absolute;
+        top: 0;
+        /* display: flex; */
+        justify-content: center;
+        align-items: center;
+        display: none;
+        z-index: 99;
+      }
+      .r_modal {
+        left: 50%;
+      }
+      .l_modal {
+        left: 0;
+      }
+      .result-modal {
+        background-color: rgba(0, 0, 0, 0.75);
+        width: 100%;
+        height: 100%;
+        font-weight: 400;
+        color: #020202;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 999;
+        display: none;
+        align-items: center;
+        font-size: 1.7rem;
+      }
+      .win,
+      .lose {
+        width: 660px;
+        height: 710px;
+        background: center / contain no-repeat;
+        position: relative;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .win {
+        background-image: url("./img/win.png");
+      }
+      .lose {
+        background-image: url("./img/lose.png");
+      }
+      .r-text {
+        position: absolute;
+        left: 135px;
+        right: 135px;
+        top: 506px;
+        text-align: center;
+        font-size: 28px;
+        line-height: 1.15;
+      }
+      .result-heading {
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .result-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .result-stats [lang="en"] {
+        display: block;
+        margin-top: 4px;
+        font-size: 21px;
+      }
+      [lang="en"] {
+        font-family: system-ui, sans-serif;
+      }
+      button:focus-visible {
+        outline: 3px solid #173e68;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="container">
+        <div class="row_1"></div>
+        <div class="top">
+          <div class="row_3">
+            <img src="./img/step.png" class="line" id="whiteline" />
+            <img
+              style="width: 42px; z-index: 1"
+              id="leftf"
+              class="alignCenter"
+              src="./img/l_plain.png"
+              alt=""
+            />
+            <img id="lq1" class="alignCenter sl1" src="./img/star1.png" alt="" />
+            <img id="lq2" class="alignCenter sl2" src="./img/star2.png" alt="" />
+            <img id="lq3" class="alignCenter sl3" src="./img/star3.png" alt="" />
+            <img id="lq4" class="alignCenter sl4" src="./img/star4.png" alt="" />
+            <img id="lq5" class="alignCenter sl5" src="./img/star5.png" alt="" />
+          </div>
+          <div style="width: 180px"></div>
+          <div class="row_3">
+            <img src="./img/step.png" class="line" />
+            <img
+              style="width: 42px; z-index: 1"
+              id="leftr"
+              class="alignCenter right_f"
+              src="./img/r_plain.png"
+              alt=""
+            />
+            <img id="rq1" class="alignCenter sr1" src="./img/star1.png" alt="" />
+            <img id="rq2" class="alignCenter sr2" src="./img/star2.png" alt="" />
+            <img id="rq3" class="alignCenter sr3" src="./img/star3.png" alt="" />
+            <img id="rq4" class="alignCenter sr4" src="./img/star4.png" alt="" />
+            <img id="rq5" class="alignCenter sr5" src="./img/star5.png" alt="" />
+          </div>
+        </div>
+        <div class="content">
+          <!-- 用户1 -->
+          <div class="left">
+            <div class="doing_div">
+              <div class="ask_content">
+                <div class="ask_index" id="questionIndex1"></div>
+              </div>
+              <div class="circle_process">
+                <span id="time1">30</span>
+                <div class="wrapper righty">
+                  <div class="circley rightcircle" id="rightCircle"></div>
+                </div>
+                <div class="wrapper lefty">
+                  <div class="circley leftcircle" id="leftCircle"></div>
+                </div>
+              </div>
+              <div class="ask_ques">
+                <div class="ask_text" id="question1"></div>
+                <div class="timu_img">
+                  <img id="timuImg1" alt="" />
+                </div>
+              </div>
+              <div class="asw_text">
+                <div style="width: calc(80% + 38px)">
+                  <div class="asw_inner">
+                    <button type="button" id="answer11" class="asw_btn"></button>
+                    <button type="button" id="answer12" class="asw_btn"></button>
+                  </div>
+                  <div class="asw_inner" style="padding-top: 10px">
+                    <button type="button" id="answer13" class="asw_btn"></button>
+
+                    <button type="button" id="answer14" class="asw_btn"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="ask_submit">
+                <button type="button" id="submit1">提交<span lang="en">Submit</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 用户2 -->
+          <div class="right">
+            <div class="doing_div">
+              <div class="ask_content">
+                <div class="ask_index" id="questionIndex2"></div>
+                <div class="circle_process">
+                  <span id="time2">30</span>
+                  <div class="wrapper righty">
+                    <div class="circley rightcircle" id="rightCircle2"></div>
+                  </div>
+                  <div class="wrapper lefty">
+                    <div class="circley leftcircle" id="leftCircle2"></div>
+                  </div>
+                </div>
+                <div class="ask_ques">
+                  <div class="ask_text" id="question2"></div>
+                  <div class="timu_img">
+                    <img id="timuImg2" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="asw_text">
+                <div style="width: calc(80% + 38px)">
+                  <div class="asw_inner">
+                    <button type="button" id="answer21" class="asw_btn"></button>
+                    <button type="button" id="answer22" class="asw_btn"></button>
+                  </div>
+                  <div class="asw_inner" style="padding-top: 10px">
+                    <button type="button" id="answer23" class="asw_btn"></button>
+                    <button type="button" id="answer24" class="asw_btn"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="ask_submit">
+                <button type="button" id="submit2">提交<span lang="en">Submit</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="lmodal-id" class="l_modal"><p>等待另一位挑战者作答…<span lang="en">Waiting for the other player…</span></p></div>
+      <div id="rmodal-id" class="r_modal"><p>等待另一位挑战者作答…<span lang="en">Waiting for the other player…</span></p></div>
+      <div id="result" class="result-modal">
+        <div style="width: 50%; height: 100%">
+          <div id="user1-result"></div>
+        </div>
+        <div style="width: 50%; height: 100%">
+          <div id="user2-result"></div>
+        </div>
+        <button type="button" id="backHome" class="backbtn">
+          <img src="./img/back.png" alt="" />
+          返回首页<span lang="en">Back to Home</span>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const activeStarSrc1 = [
+        "",
+        "./img/star1-a.png",
+        "./img/star2-a.png",
+        "./img/star3-a.png",
+        "./img/star4-a.png",
+        "./img/star5-a.png",
+      ];
+      const activeStarSrc2 = [
+        "",
+        "./img/star1-a.png",
+        "./img/star2-a.png",
+        "./img/star3-a.png",
+        "./img/star4-a.png",
+        "./img/star5-a.png",
+      ];
+      const questions = getQuestions([1, 2, 3, 4]);
+      const questions2 = getQuestions([1, 2, 3, 4]);
+      let qIndex1 = 0; //用户1第几题
+      let qIndex2 = 0; //用户2第几题
+      let score1 = 0; //用户1答对的题目
+      let score2 = 0; //用户2答对的题目
+      let timer1; //用户1计时器
+      let timer2; //用户2计时器
+      let timeLeft1 = 30;
+      let timeLeft2 = 30;
+      let user1Finish = false; //用户1完成标志
+      let user2Finish = false; //用户2完成标志
+      let whoFirst = 0; // 谁先完成
+      let lock1 = false;
+      let lock2 = false;
+      let selectedAnswer1 = -1,
+        selectedAnswer2 = -1; // 选择的答案
+
+      const starObj = {
+        lq1: getdom("lq1"),
+        lq2: getdom("lq2"),
+        lq3: getdom("lq3"),
+        lq4: getdom("lq4"),
+        lq5: getdom("lq5"),
+        rq1: getdom("rq1"),
+        rq2: getdom("rq2"),
+        rq3: getdom("rq3"),
+        rq4: getdom("rq4"),
+        rq5: getdom("rq5"),
+      };
+
+      function renderQuestion(player, questions, index) {
+        const current = questions[index];
+        const number = index + 1;
+        getdom(`questionIndex${player}`).innerHTML =
+          `<span>第 ${number} / ${questions.length} 题</span><span lang="en">Question ${number} of ${questions.length}</span>`;
+        getdom(`question${player}`).innerHTML =
+          `<p>${current.question.zh}</p><p lang="en">${current.question.en}</p>`;
+        getdom(`timuImg${player}`).src = current.img;
+        current.answers.forEach((answer, answerIndex) => {
+          const letter = "ABCD"[answerIndex];
+          getdom(`answer${player}${answerIndex + 1}`).innerHTML =
+            `<span>${letter}. ${answer.zh}</span>
+             <span lang="en">${answer.en}</span>
+             <img src="${current.aimgs[answerIndex]}" class="aimg1" alt="" />`;
+        });
+      }
+
+      function loadQuestion1() {
+        clearInterval(timer1);
+        timeLeft1 = 30;
+        selectedAnswer1 = -1;
+        getdom("time1").innerText = timeLeft1;
+        getdom("rightCircle").style.animation = "circle_right 30s linear";
+        getdom("leftCircle").style.animation = "circle_left 30s linear";
+
+        renderQuestion(1, questions, qIndex1);
+        startTimer1();
+      }
+      function loadQuestion2() {
+        clearInterval(timer2);
+        timeLeft2 = 30;
+        selectedAnswer2 = -1;
+        getdom("time2").innerText = timeLeft2;
+
+        getdom("rightCircle2").style.animation = "circle_right 30s linear";
+        getdom("leftCircle2").style.animation = "circle_left 30s linear";
+        renderQuestion(2, questions2, qIndex2);
+        startTimer2();
+      }
+
+      function startTimer1() {
+        timer1 = setInterval(() => {
+          timeLeft1--;
+          document.getElementById("time1").innerText = timeLeft1;
+          if (timeLeft1 <= 0) {
+            clearInterval(timer1);
+            getdom("rightCircle").style.animation = "";
+            getdom("leftCircle").style.animation = "";
+            handleTimeout1();
+          }
+        }, 1000);
+      }
+      function startTimer2() {
+        timer2 = setInterval(() => {
+          timeLeft2--;
+          document.getElementById("time2").innerText = timeLeft2;
+          if (timeLeft2 <= 0) {
+            clearInterval(timer2);
+            getdom("rightCircle2").style.animation = "";
+            getdom("leftCircle2").style.animation = "";
+            handleTimeout2();
+          }
+        }, 1000);
+      }
+
+      // 超时处理1
+      function handleTimeout1() {
+        lock1 = true;
+        leftToMove();
+        setTimeout(nextQuestion1, 16);
+      }
+
+      // 超时处理2
+      function handleTimeout2() {
+        lock2 = true;
+        rightToMove();
+        setTimeout(nextQuestion2, 16);
+      }
+
+      function nextQuestion1() {
+        lock1 = false;
+        removeActiveClass1();
+        getdom("rightCircle").style.animation = "circle_right 30s linear";
+        getdom("leftCircle").style.animation = "circle_left 30s linear";
+        qIndex1++;
+        if (qIndex1 < questions.length) {
+          loadQuestion1();
+        } else {
+          console.log("user1完成，正确数量:", score1);
+          clearInterval(timer1);
+          clearInterval(jishi1);
+          lock1 = true;
+          getdom("submit1").disabled = true;
+          user1Finish = true;
+          if (whoFirst === 0) whoFirst = 1;
+          getResult();
+        }
+      }
+      function nextQuestion2() {
+        removeActiveClass2();
+        getdom("rightCircle2").style.animation = "circle_right 30s linear";
+        getdom("leftCircle2").style.animation = "circle_left 30s linear";
+        lock2 = false;
+        qIndex2++;
+        if (qIndex2 < questions2.length) {
+          loadQuestion2();
+        } else {
+          console.log("user2完成，正确数量:", score2);
+          clearInterval(timer2);
+          clearInterval(jishi2);
+          lock2 = true;
+          getdom("submit2").disabled = true;
+          user2Finish = true;
+          if (whoFirst === 0) whoFirst = 2;
+          getResult();
+        }
+      }
+      function showFeedback(answer, correct) {
+        const icon = answer.querySelector("img");
+        icon.classList.remove("aimg1");
+        icon.src = correct ? "./img/true.png" : "./img/false.png";
+        icon.alt = correct ? "正确 / Correct" : "错误 / Incorrect";
+      }
+
+      function checkAnswer1(selectedIndex) {
+        if (lock1) {
+          return;
+        }
+        //先移除之前的选择
+        getdom("answer11").classList.remove("select");
+        getdom("answer12").classList.remove("select");
+        getdom("answer13").classList.remove("select");
+        getdom("answer14").classList.remove("select");
+        const answer = getdom(`answer1${selectedIndex + 1}`);
+        answer.classList.add("select");
+        // 设置新的选择
+        selectedAnswer1 = selectedIndex;
+      }
+      getdom("submit1").addEventListener("click", () => {
+        if (selectedAnswer1 == -1) return;
+        if (lock1) return;
+        getdom("submit1").disabled = true;
+        getdom("rightCircle").style.animation = "";
+        getdom("leftCircle").style.animation = "";
+        clearInterval(timer1);
+        const answer = getdom(`answer1${selectedAnswer1 + 1}`);
+        const currentQuestion = questions[qIndex1];
+
+        removeActiveClass1();
+        if (selectedAnswer1 === currentQuestion.correct) {
+          score1 += 1;
+          console.log("user1正确 √");
+          answer.classList.add("ok");
+          showFeedback(answer, true);
+        } else {
+          answer.classList.add("err");
+          showFeedback(answer, false);
+          console.log("user1错误 X");
+        }
+        leftToMove();
+        lock1 = true;
+        setTimeout(() => {
+          getdom("submit1").disabled = false;
+          nextQuestion1();
+        }, 2000); // 2秒后自动进入下一题
+      });
+      getdom("submit2").addEventListener("click", () => {
+        if (selectedAnswer2 == -1) return;
+        if (lock2) return;
+        getdom("submit2").disabled = true;
+        getdom("rightCircle2").style.animation = "";
+        getdom("leftCircle2").style.animation = "";
+        clearInterval(timer2);
+        const answer = getdom(`answer2${selectedAnswer2 + 1}`);
+        const currentQuestion = questions2[qIndex2];
+        removeActiveClass2();
+        if (selectedAnswer2 === currentQuestion.correct) {
+          score2 += 1;
+          console.log("user2正确 √");
+          answer.classList.add("ok");
+          showFeedback(answer, true);
+        } else {
+          answer.classList.add("err");
+          showFeedback(answer, false);
+          console.log("user2错误 X");
+        }
+        rightToMove();
+        lock2 = true;
+        setTimeout(() => {
+          getdom("submit2").disabled = false;
+          nextQuestion2();
+        }, 2000); // 2秒后自动进入下一题
+      });
+      function checkAnswer2(selectedIndex) {
+        if (lock2) {
+          return;
+        }
+        //先移除之前的选择
+        getdom("answer21").classList.remove("select");
+        getdom("answer22").classList.remove("select");
+        getdom("answer23").classList.remove("select");
+        getdom("answer24").classList.remove("select");
+        const answer = getdom(`answer2${selectedIndex + 1}`);
+        answer.classList.add("select");
+        // 设置新的选择
+        selectedAnswer2 = selectedIndex;
+      }
+
+      let user1Time = 0;
+      let user2Time = 0;
+      let jishi1 = setInterval(() => {
+        user1Time++;
+      }, 1000);
+      let jishi2 = setInterval(() => {
+        user2Time++;
+      }, 1000);
+      function getResult() {
+        if (user1Finish) {
+          getdom("lmodal-id").style.display = "flex";
+        } else {
+          getdom("rmodal-id").style.display = "flex";
+        }
+
+        if (user1Finish && user2Finish) {
+          getdom("lmodal-id").style.display = "none";
+          getdom("rmodal-id").style.display = "none";
+          let winner = 0;
+          if (score1 > score2) {
+            console.log("user1赢");
+            winner = 1;
+          }
+          if (score1 < score2) {
+            console.log("user2赢");
+            winner = 2;
+          }
+          if (score1 == score2) {
+            if (whoFirst == 1) {
+              console.log("user1赢");
+              winner = 1;
+            }
+            if (whoFirst == 2) {
+              console.log("user2赢");
+              winner = 2;
+            }
+          }
+          getdom("result").style.display = "flex";
+          const u1 = getdom("user1-result");
+          const u2 = getdom("user2-result");
+          if (winner == 1) {
+            u1.classList.add("win");
+            u2.classList.add("lose");
+            // window.location.href = "./result1.html?num=" + score1;
+          } else {
+            u1.classList.add("lose");
+            u2.classList.add("win");
+            // window.location.href = "./result2.html?num=" + score2;
+          }
+          u1.innerHTML = resultText(winner === 1, score1, user1Time);
+          u2.innerHTML = resultText(winner === 2, score2, user2Time);
+        }
+      }
+      function resultText(won, score, time) {
+        return `<div class="r-text">
+          <p class="result-heading" lang="en">${won ? "You win!" : "Keep it up!"}</p>
+          <div class="result-stats">
+            <p>答对 ${score} 题<span lang="en">${score} correct</span></p>
+            <p>用时 ${time} 秒<span lang="en">${time}s elapsed</span></p>
+          </div>
+        </div>`;
+      }
+
+      function getdom(id) {
+        return document.getElementById(id);
+      }
+      let leftMove = getdom("leftMove");
+      let leftf = getdom("leftf");
+      let leftMove2 = getdom("leftMove2");
+      let leftr = getdom("leftr");
+      let whiteline = getdom("whiteline");
+
+      const len = whiteline.clientWidth / 5;
+
+      //左边
+      let f1 = 0;
+      let t1 = 18.5;
+      let moveIndex1 = 0;
+
+      //右边
+      let f2 = 0;
+      let t2 = 18.5;
+      let moveIndex2 = 0;
+
+      //左边飞机移动
+      function leftToMove() {
+        createKeyframes(f1 == 0 ? `${f1}%` : `calc(${f1}% - 35px)`, `calc(${t1}% - 35px)`);
+        f1 = t1;
+        t1 = t1 + 20;
+
+        leftf.style.animation = `moveBox${moveIndex1} 1s forwards`;
+        // console.log(score1, "----");
+
+        setTimeout(() => {
+          starObj[`lq${moveIndex1}`].src = activeStarSrc1[moveIndex1];
+        }, 950);
+        moveIndex1++;
+      }
+      //右边飞机移动
+      function rightToMove() {
+        createKeyframes2(f2 == 0 ? `${f2}%` : `calc(${f2}% - 35px)`, `calc(${t2}% - 35px)`);
+        f2 = t2;
+        t2 = t2 + 20;
+        leftr.style.animation = `moveBoxr${moveIndex2} 1s forwards`;
+        setTimeout(() => {
+          starObj[`rq${moveIndex2}`].src = activeStarSrc2[moveIndex2];
+        }, 950);
+        moveIndex2++;
+      }
+      //创建左边移动动画
+      function createKeyframes(from, to) {
+        const style = document.createElement("style");
+        document.head.appendChild(style);
+
+        const keyframes = `
+          @keyframes moveBox${moveIndex1} {
+            from {
+              left: ${from};
+            }
+            to {
+              left: ${to};
+            }
+          }
+        `;
+        console.log(keyframes, 0);
+
+        style.innerHTML = keyframes;
+      }
+
+      //创建右边移动动画
+      function createKeyframes2(from, to) {
+        const style = document.createElement("style");
+        document.head.appendChild(style);
+
+        console.log(document.head);
+        const keyframes = `
+          @keyframes moveBoxr${moveIndex2} {
+            from {
+              right: ${from};
+            }
+            to {
+              right: ${to};
+            }
+          }
+        `;
+        style.innerHTML = keyframes;
+      }
+
+      function removeActiveClass1() {
+        // getdom(`answer11`).classList.remove("ok");
+        // getdom(`answer11`).classList.remove("err");
+        // getdom(`answer12`).classList.remove("ok");
+        // getdom(`answer12`).classList.remove("err");
+        // getdom(`answer13`).classList.remove("ok");
+        // getdom(`answer13`).classList.remove("err");
+        // getdom(`answer14`).classList.remove("ok");
+        // getdom(`answer14`).classList.remove("err");
+        if (selectedAnswer1 == -1) {
+          return;
+        }
+        getdom(`answer1${selectedAnswer1 + 1}`).classList.remove("ok");
+        getdom(`answer1${selectedAnswer1 + 1}`).classList.remove("err");
+        getdom(`answer1${selectedAnswer1 + 1}`).classList.remove("select");
+      }
+      function removeActiveClass2() {
+        if (selectedAnswer2 == -1) {
+          return;
+        }
+        getdom(`answer2${selectedAnswer2 + 1}`).classList.remove("ok");
+        getdom(`answer2${selectedAnswer2 + 1}`).classList.remove("err");
+        getdom(`answer2${selectedAnswer2 + 1}`).classList.remove("select");
+      }
+      loadQuestion1();
+      loadQuestion2();
+      getdom("answer11").addEventListener("click", () => {
+        checkAnswer1(0);
+      });
+      getdom("answer12").addEventListener("click", () => {
+        checkAnswer1(1);
+      });
+      getdom("answer13").addEventListener("click", () => {
+        checkAnswer1(2);
+      });
+      getdom("answer14").addEventListener("click", () => {
+        checkAnswer1(3);
+      });
+      getdom("answer21").addEventListener("click", () => {
+        checkAnswer2(0);
+      });
+      getdom("answer22").addEventListener("click", () => {
+        checkAnswer2(1);
+      });
+      getdom("answer23").addEventListener("click", () => {
+        checkAnswer2(2);
+      });
+      getdom("answer24").addEventListener("click", () => {
+        checkAnswer2(3);
+      });
+      getdom("backHome").addEventListener("click", () => {
+        window.location.href = "./index.html";
+      });
+
+      function scaleLayout() {
+        const container = document.querySelector(".main");
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        const scaleX = windowWidth / 1920;
+        const scaleY = windowHeight / 1080;
+        const scale = Math.min(scaleX, scaleY);
+
+        container.style.transform = `scale(${scale}) translate(-50%, -50%)`;
+        container.style.display = "block";
+      }
+
+      window.addEventListener("load", scaleLayout);
+      window.addEventListener("resize", scaleLayout);
+    </script>
+  </body>
+</html>

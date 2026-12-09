@@ -1,0 +1,66 @@
+/* 重置所有元素的margin和padding */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 设置全局字体 */
+body {
+  background: #0E111A;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-style: normal;
+  font-family: sans-serif;
+}
+
+.border {
+  /* box-shadow: 0px 0px 8px 0px #F7DDEF, inset 0px 0px 8px 0px #F7DDEF;
+  border: 2px solid #F8E1ED; */
+}
+
+/* 移除链接的下划线 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 设置ul和ol的默认样式 */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 设置图片的默认样式 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* 防止隐藏元素造成页面跳动 */
+img,
+iframe,
+object,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* 防止空白空行的影响 */
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+/* 设置元素的默认透明度 */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}

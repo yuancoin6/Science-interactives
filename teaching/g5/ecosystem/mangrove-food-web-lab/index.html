@@ -1013,8 +1013,36 @@ function rounds(){
  if(free())return ''
  return '<div class="rounds">'+list(stages,k=>'<span class="'+(k===stage()?'now':rows[k]<rows[stage()]?'done':'')+'">'+(rows[k]<rows[stage()]?'✓ ':'')+k+' · '+rows[k]+'</span>')+'</div>'
 }
+// Shuffle display copies only. A teacher preview has a different project
+// object, so returning to class restores the student's exact clue order.
+const evidenceOrders=new WeakMap()
+function mixEvidence(items){
+ for(let i=items.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[items[i],items[j]]=[items[j],items[i]]
+ }
+ return items
+}
 function ordered(){
- return openClues(stage()).sort((a,b)=>Number(b.stage===stage())-Number(a.stage===stage()))
+ const k=stage()
+ if(!evidenceOrders.has(S))evidenceOrders.set(S,new Map())
+ const orders=evidenceOrders.get(S)
+ if(!orders.has(k)){
+  const available=openClues(k)
+  const current=available.filter(c=>c.stage===k)
+  const earlier=available.filter(c=>c.stage!==k)
+  mixEvidence(current)
+  // Keep the numbered sequence from starting with clue 1, even by chance.
+  if(current.length>1&&current[0].code===k+'1'){
+   const j=1+Math.floor(Math.random()*(current.length-1))
+   ;[current[0],current[j]]=[current[j],current[0]]
+  }
+  // The opening observation P belongs with the three water clues.
+  if(k==='A')current.splice(Math.floor(Math.random()*(current.length+1)),0,...earlier)
+  else current.push(...mixEvidence(earlier))
+  orders.set(k,current)
+ }
+ return orders.get(k)
 }
 function chooseProof(code){
  temp.e.evidence=code
@@ -1024,7 +1052,7 @@ function chooseProof(code){
 function guidedSummary(){
  const {valid,required,missing,met}=progress(graph(),stage())
  return box('<b>'+valid.length+' / '+required.length+' '+line('evidence links','条证据连线')+'</b>'+
- (missing.length?'<p>'+line('Check these clues','再看看这些线索')+' · '+missing.map(c=>c.code).join('  ')+'</p>':'')+
+ (missing.length?'<p>'+line('Check these clues','再看看这些线索')+' · '+ordered().filter(c=>missing.includes(c)).map(c=>c.code).join('  ')+'</p>':'')+
  (met?'<p>'+t('All cards are connected.','所有卡片已连接。')+'</p>'+nextStep():t('Match the direction and clue on each main arrow.','检查每条主图箭头的方向和证据。')))
 }
 function reviewVersions(){
